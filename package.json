@@ -1,0 +1,16 @@
+{
+  "name": "courtside-publishing",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "media:publish": "node --env-file-if-exists=.env.local scripts/publish-media.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "@vercel/blob": "2.4.0",
+    "undici": "6.23.0"
+  }
+}

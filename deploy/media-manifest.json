@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "staticFiles": [
+    "app.js",
+    "assets/matchup-contact.jpg",
+    "assets/matchup-drive.jpg",
+    "assets/matchup-read.jpg",
+    "assets/mavericks.svg",
+    "assets/player-placeholder.svg",
+    "assets/players/1628963.png",
+    "assets/players/1628997.png",
+    "assets/players/1629006.png",
+    "assets/players/1629023.png",
+    "assets/players/1629655.png",
+    "assets/players/1630230.png",
+    "assets/players/1630314.png",
+    "assets/players/1630578.png",
+    "assets/players/1631095.png",
+    "assets/players/1631106.png",
+    "assets/players/1631108.png",
+    "assets/players/1641708.png",
+    "assets/players/1642263.png",
+    "assets/players/1642843.png",
+    "assets/players/1642948.png",
+    "assets/players/201142.png",
+    "assets/players/202691.png",
+    "assets/players/203114.png",
+    "assets/players/203939.png",
+    "assets/players/203991.png",
+    "assets/rockets.svg",
+    "data/players.json",
+    "index.html",
+    "parallel-section.css",
+    "parallel-section.js",
+    "parallel-world.css",
+    "parallel-world.html",
+    "parallel-world.js",
+    "player-panel.js",
+    "players.css",
+    "players.html",
+    "players.js",
+    "styles.css"
+  ],
+  "media": [
+    {
+      "path": "assets/highlights.mp4",
+      "url": "https://nzptfwxk4ywpaecn.public.blob.vercel-storage.com/releases/93df8af6f7cddc2353bc3a1beee469531af63b56d6256a110897cf239c3e6659/highlights.mp4",
+      "sha256": "93df8af6f7cddc2353bc3a1beee469531af63b56d6256a110897cf239c3e6659",
+      "bytes": 64133722
+    },
+    {
+      "path": "assets/highlights-poster.png",
+      "url": "https://nzptfwxk4ywpaecn.public.blob.vercel-storage.com/releases/708e426028edae46d8817e7c0471746f039271e840944d8786cac5786bbfd349/highlights-poster.png",
+      "sha256": "708e426028edae46d8817e7c0471746f039271e840944d8786cac5786bbfd349",
+      "bytes": 2579611
+    },
+    {
+      "path": "data/highlights.json",
+      "url": "https://nzptfwxk4ywpaecn.public.blob.vercel-storage.com/releases/8335f0b7c472c7d70b204600052db86af558b5b5e88504195e667dd051d2fe8a/highlights.json",
+      "sha256": "8335f0b7c472c7d70b204600052db86af558b5b5e88504195e667dd051d2fe8a",
+      "bytes": 45138
+    },
+    {
+      "path": "assets/parallel-world/catch-explained.mp4",
+      "url": "https://nzptfwxk4ywpaecn.public.blob.vercel-storage.com/releases/42abcf6dd0d800ec383f0f0cd4a1bd13dab21ba8914edd46bda9e8b41b5de1e0/catch-explained.mp4",
+      "sha256": "42abcf6dd0d800ec383f0f0cd4a1bd13dab21ba8914edd46bda9e8b41b5de1e0",
+      "bytes": 7496815
+    },
+    {
+      "path": "assets/parallel-world/screen-explained.mp4",
+      "url": "https://nzptfwxk4ywpaecn.public.blob.vercel-storage.com/releases/31992e9ab3ef503e91172ce0ce8a5354a861ec3ffe084dbddac73c1ec5fb37b3/screen-explained.mp4",
+      "sha256": "31992e9ab3ef503e91172ce0ce8a5354a861ec3ffe084dbddac73c1ec5fb37b3",
+      "bytes": 7460606
+    },
+    {
+      "path": "assets/parallel-world/catch.png",
+      "url": "https://nzptfwxk4ywpaecn.public.blob.vercel-storage.com/releases/19822077167680a625c47d33837ce3e943ba4476c0a895185b84cfbb86f85ae9/catch.png",
+      "sha256": "19822077167680a625c47d33837ce3e943ba4476c0a895185b84cfbb86f85ae9",
+      "bytes": 3078084
+    },
+    {
+      "path": "assets/parallel-world/screen.png",
+      "url": "https://nzptfwxk4ywpaecn.public.blob.vercel-storage.com/releases/92286a0e83281ab8d4f3616c6686d37dd018af74bfa4cfa6cb6ba93e44eaf02c/screen.png",
+      "sha256": "92286a0e83281ab8d4f3616c6686d37dd018af74bfa4cfa6cb6ba93e44eaf02c",
+      "bytes": 3363923
+    }
+  ]
+}
