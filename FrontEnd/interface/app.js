@@ -188,9 +188,10 @@ document.querySelectorAll("[data-scroll-to]").forEach((button) => {
   });
 });
 
-// Original-source timestamps differ from the slowed delivery timeline.
+// Original-source timestamps differ from the narrated delivery timeline.
 let highlightData = null;
 let moments = [];
+let courtMoments = [];
 let roster = [];
 let dots = [];
 let activeMoment = -1;
@@ -205,7 +206,6 @@ const eventIcons = { screen_setup: "screen", pass_intent: "pass", pass_received:
   contested_finish: "shot", possession_recovered: "recover", possession_reorganized: "ball",
   screen_and_pressure: "cut", shot_preparation: "shot", contested_three: "shot",
   after_shot_contact: "fall", score_confirmed: "score" };
-const fallbackPositions = [[57,31],[77,40],[65,77],[88,83],[88,16],[64,31],[77,31],[85,46],[72,74],[83,23]];
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const portrait = id => `./assets/players/${avatarIds[id]}.png`;
 function imageFallback(image) {
@@ -213,9 +213,9 @@ function imageFallback(image) {
 }
 
 // Court terms give a schematic half-court position, rather than a camera projection.
-function courtPosition(person, previous, index) {
+function courtPosition(person, index) {
   const text = person?.court_position ?? "";
-  if (!text || /未知|之外/.test(text)) return previous ?? fallbackPositions[index];
+  if (!text || /未知|之外/.test(text)) return null;
   let x = 73, y = text.includes("远侧") ? 29 : text.includes("近侧") ? 72 : 46;
   if (/底角/.test(text)) x = 89;
   else if (/篮下|篮筐|限制区/.test(text)) x = 88;
@@ -232,6 +232,29 @@ function courtPosition(person, previous, index) {
   return [Math.max(7, Math.min(94, x)), Math.max(9, Math.min(91, y))];
 }
 
+function positionsForFrame(frame) {
+  const positions = roster.map((person, index) => courtPosition(frame.players.find(p => p.id === person.id), index));
+  // Relative descriptions are schematic offsets around the same-frame anchor.
+  roster.forEach((person, index) => {
+    const description = frame.players.find(p => p.id === person.id)?.court_position ?? "";
+    const relation = description.match(/^([AD][1-5])(前方|右后侧|右侧|身后|身旁)/);
+    if (!relation) return;
+    const anchor = positions[roster.findIndex(p => p.id === relation[1])];
+    const offset = relation[2] === "前方" ? [5, 0] : /后/.test(relation[2]) ? [-4, 4] : [0, 5];
+    positions[index] = anchor ? [Math.min(94, Math.max(7, anchor[0] + offset[0])), Math.min(91, Math.max(9, anchor[1] + offset[1]))] : null;
+  });
+  return positions;
+}
+
+function sourceTimeAt(seconds) {
+  const milliseconds = seconds * 1000;
+  const segment = highlightData.video.segments.find(s => milliseconds >= s.output_start_ms && milliseconds < s.output_end_ms);
+  if (!segment) return highlightData.video.segments.at(-1)?.source_end_ms / 1000 || seconds;
+  if (segment.type === "freeze") return segment.source_start_ms / 1000;
+  const fraction = (milliseconds - segment.output_start_ms) / (segment.output_end_ms - segment.output_start_ms);
+  return (segment.source_start_ms + fraction * (segment.source_end_ms - segment.source_start_ms)) / 1000;
+}
+
 function seekToMoment(moment) {
   if (!Number.isFinite(video?.duration)) return;
   video.currentTime = Math.max(0, Math.min(video.duration, moment.seconds));
@@ -241,16 +264,15 @@ function seekToMoment(moment) {
 function renderHighlights(data) {
   highlightData = data;
   roster = data.roster;
-  let previous = fallbackPositions;
   moments = data.keyframes.map(frame => {
     const actor = roster.find(person => person.id === frame.event.primary_actor_id);
-    const positions = roster.map((person, index) => courtPosition(frame.players.find(p => p.id === person.id), previous[index], index));
-    previous = positions;
+    const positions = positionsForFrame(frame);
     const iconId = eventIcons[frame.event.type] ?? "ball";
     return { frame, actor, positions, seconds: frame.output_time_ms / 1000,
       start: frame.output_start_ms / 1000, end: frame.output_end_ms / 1000,
       iconId, style: data.event_style_registry[iconId], team: actor.id.startsWith("A") ? "dal" : "hou" };
   });
+  courtMoments = (data.court_keyframes ?? []).map(frame => ({ frame, positions: positionsForFrame(frame), seconds: frame.source_ms / 1000 }));
   pins.replaceChildren(); feed.replaceChildren(); courtPlayers.replaceChildren();
   roster.forEach((person, index) => {
     const dot = document.createElement("button");
@@ -296,16 +318,22 @@ function renderHighlights(data) {
   });
   const bands = document.querySelector("[data-slow-segments]");
   bands.replaceChildren();
-  data.video.segments.filter(segment => segment.type === "slow_motion").forEach(segment => {
+  const analysisSegments = data.video.segments.filter(segment => ["slow_motion", "freeze"].includes(segment.type));
+  analysisSegments.forEach(segment => {
     const band = document.createElement("span");
     band.className = "slow-motion-segment";
     band.style.left = `${segment.output_start_ms / data.video.duration_ms * 100}%`;
     band.style.width = `${(segment.output_end_ms - segment.output_start_ms) / data.video.duration_ms * 100}%`;
-    band.title = `${formatTime(segment.output_start_ms / 1000)}–${formatTime(segment.output_end_ms / 1000)} · 0.25× 慢放`;
+    band.title = `${formatTime(segment.output_start_ms / 1000)}–${formatTime(segment.output_end_ms / 1000)} · ${segment.type === "freeze" ? "定格解说" : "0.25× 慢放"}`;
     bands.append(band);
   });
-  document.querySelector("[data-moment-count]").textContent = `${moments.length} PLAYS`;
-  activeMoment = -1;
+  const hasFreezes = analysisSegments.some(segment => segment.type === "freeze");
+  document.querySelector("[data-analysis-key]").textContent = hasFreezes ? "红色段落 · 定格解说" : "红色段落 · 0.25× 慢放";
+  bands.setAttribute("aria-label", hasFreezes ? "红色代表定格解说区间" : "红色代表慢放区间");
+  document.querySelector("[data-moment-count]").textContent = `${moments.length} 个关键时刻`;
+  document.querySelector("[data-feed-footer]").textContent = `${moments.length} 个关键时刻 · 点击播报回看`;
+  document.querySelector(".play-timeline").classList.toggle("has-four-moments", moments.length <= 4);
+  activeMoment = null;
   updateTimeline();
 }
 
@@ -313,15 +341,32 @@ function updateGameState(seconds, duration) {
   document.querySelector("[data-duration]").textContent = formatTime(duration);
   document.querySelector("[data-court-time]").textContent = formatTime(seconds);
   if (!moments.length) return;
-  const index = Math.max(0, moments.findLastIndex(moment => seconds + .02 >= moment.seconds));
-  const moment = moments[index];
+  const index = moments.findLastIndex(moment => seconds + .02 >= moment.seconds);
+  const moment = moments[Math.max(0, index)];
   const next = moments[index + 1];
-  const blend = next ? Math.max(0, Math.min(1, (seconds - moment.seconds) / (next.seconds - moment.seconds))) : 0;
-  const positions = moment.positions.map((point, i) => next ? point.map((value, axis) => value + (next.positions[i][axis] - value) * blend) : point);
+  let positions = moment.positions;
+  let courtState = moment.frame.state;
+  let courtAvailable = true;
+  if (courtMoments.length) {
+    const sourceSeconds = sourceTimeAt(seconds);
+    const courtIndex = Math.max(0, courtMoments.findLastIndex(item => item.seconds <= sourceSeconds + .0001));
+    const currentCourt = courtMoments[courtIndex];
+    const nextCourt = courtMoments[courtIndex + 1];
+    courtAvailable = currentCourt.frame.court_available !== false && sourceSeconds * 1000 <= (currentCourt.frame.valid_until_ms ?? Infinity);
+    courtState = currentCourt.frame.state;
+    const blend = nextCourt ? Math.max(0, Math.min(1, (sourceSeconds - currentCourt.seconds) / (nextCourt.seconds - currentCourt.seconds))) : 0;
+    positions = currentCourt.positions.map((point, i) => point && nextCourt?.positions[i] ? point.map((value, axis) => value + (nextCourt.positions[i][axis] - value) * blend) : point);
+  } else if (next) {
+    const blend = Math.max(0, Math.min(1, (seconds - moment.seconds) / (next.seconds - moment.seconds)));
+    positions = moment.positions.map((point, i) => point && next.positions[i] ? point.map((value, axis) => value + (next.positions[i][axis] - value) * blend) : point);
+  }
+  document.querySelector("[data-court-note]").hidden = courtAvailable;
   const effectIsCurrent = seconds >= moment.start && seconds <= moment.end;
   dots.forEach((dot, i) => {
+    dot.hidden = !courtAvailable || !positions[i];
+    if (dot.hidden) return;
     const id = roster[i].id;
-    const focus = moment.frame.event.actor_ids.includes(id);
+    const focus = index >= 0 && moment.frame.event.actor_ids.includes(id);
     const marker = moment.frame.visualization.focus_markers.find(m => m.player_id === id);
     dot.style.left = `${positions[i][0]}%`; dot.style.top = `${positions[i][1]}%`;
     dot.classList.toggle("profile-right", positions[i][0] > 65);
@@ -330,24 +375,28 @@ function updateGameState(seconds, duration) {
     dot.classList.toggle("is-shooting", effectIsCurrent && id === moment.frame.state.shooter_id);
     dot.classList.toggle("is-defending", effectIsCurrent && marker?.icon_id === "defend");
     const actorIndex = roster.findIndex(r => r.id === moment.actor.id);
-    const opponent = positions[actorIndex];
+    const opponent = positions[actorIndex] ?? positions[i];
     dot.style.setProperty("--defense-angle", `${Math.atan2((opponent[1] - positions[i][1]) * 280, (opponent[0] - positions[i][0]) * 500) * 180 / Math.PI}deg`);
   });
-  const ballId = moment.frame.state.ball_handler_id ?? moment.frame.state.shooter_id;
+  const ballId = courtState.ball_handler_id;
   const ballIndex = roster.findIndex(r => r.id === ballId);
   const ball = document.querySelector("[data-ball]");
-  ball.hidden = ballIndex < 0;
-  if (ballIndex >= 0) { ball.style.left = `${positions[ballIndex][0] + 3}%`; ball.style.top = `${positions[ballIndex][1] + 3}%`; }
-  if (index === activeMoment) return;
-  activeMoment = index;
-  currentPlay.className = `current-play ${moment.team}`;
-  currentPlay.textContent = `${formatTime(moment.seconds)} · ${moment.actor.name} · ${moment.frame.title}`;
+  ball.hidden = !courtAvailable || ballIndex < 0 || !positions[ballIndex];
+  if (!ball.hidden) { ball.style.left = `${positions[ballIndex][0] + 3}%`; ball.style.top = `${positions[ballIndex][1] + 3}%`; }
+  const outro = highlightData.outro;
+  const isOutro = outro && seconds * 1000 >= outro.output_time_ms;
+  const activeKey = isOutro ? "outro" : index;
+  if (activeKey === activeMoment) return;
+  activeMoment = activeKey;
+  currentPlay.className = `current-play ${isOutro || index < 0 ? "dal" : moment.team}`;
+  currentPlay.textContent = isOutro ? `${outro.title} · ${outro.summary}` : index < 0 ? "00:00 · 回合开始" : `${formatTime(moment.seconds)} · ${moment.actor.name} · ${moment.frame.title}`;
   [pins, feed].forEach(container => [...container.children].forEach((item, i) => {
-    item.classList.toggle("is-active", i === index);
-    if (i === index) item.setAttribute("aria-current", "true");
+    item.classList.toggle("is-active", !isOutro && i === index);
+    if (!isOutro && i === index) item.setAttribute("aria-current", "true");
     else item.removeAttribute("aria-current");
   }));
   const row = feed.children[index];
+  if (!row || isOutro) return;
   if (row.offsetTop < feed.scrollTop || row.offsetTop + row.offsetHeight > feed.scrollTop + feed.clientHeight) {
     feed.scrollTop = row.offsetTop - feed.clientHeight / 2 + row.offsetHeight / 2;
   }

@@ -1235,6 +1235,8 @@ body.is-viewing-players { overflow: hidden; }
 .slow-key::before { content: ''; display: inline-block; width: 14px; height: 5px; margin-right: 5px; background: #ff425c; border-radius: 2px; vertical-align: middle; }
 .court { overflow: visible; }
 .court-ball[hidden] { display: none; }
+.court-player[hidden], .court-note[hidden] { display: none; }
+.court-note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 16px; background: #edf2f7d9; color: #526680; font-size: 13px; text-align: center; }
 .event-feed { position: relative; }
 .feed-event { grid-template-columns: 37px 7px 1fr 12px; }
 .feed-event small { line-height: 1.6; }
@@ -1249,3 +1251,8 @@ body.is-viewing-players { overflow: hidden; }
 .moment-pin::before { top: calc(-10px - var(--lane-offset, 0px)); height: calc(20px + var(--lane-offset, 0px)); }
 .moment-pin::after { top: calc(-13px - var(--lane-offset, 0px)); }
 .moment-pin--shot::after { top: calc(-15px - var(--lane-offset, 0px)); }
+.has-four-moments .timeline-track, .has-four-moments .timeline-scale { min-width: 0; }
+.has-four-moments .timeline-track { height: 120px; }
+@media (max-width: 680px) {
+  .has-four-moments .pin-type { width: 44px; margin-left: auto; margin-right: auto; }
+}

@@ -140,7 +140,7 @@
               </svg>
             </button>
 
-            <span class="media-time" data-time>00:00 / 00:54</span>
+            <span class="media-time" data-time>00:00 / 00:00</span>
 
 
             <button class="icon-button" type="button" data-action="fullscreen" aria-label="全屏播放">
@@ -152,13 +152,13 @@
         </section>
 
           <div class="play-timeline">
-            <div class="timeline-heading"><span>KEY MOMENTS <small class="slow-key">红色段落 · 0.25× 慢放</small></span><span data-moment-count>载入高光…</span></div>
+            <div class="timeline-heading"><span>KEY MOMENTS <small class="slow-key" data-analysis-key>红色段落 · 定格解说</small></span><span data-moment-count>载入高光…</span></div>
             <div class="timeline-scroll"><div class="timeline-track">
-              <div class="slow-motion-segments" data-slow-segments aria-label="红色代表慢放区间"></div>
+              <div class="slow-motion-segments" data-slow-segments aria-label="红色代表定格解说区间"></div>
               <label class="progress-control"><span class="sr-only">视频进度</span><input data-progress type="range" min="0" max="100" value="0" step="0.1" aria-valuetext="00:00" /></label>
               <div data-moment-pins></div>
             </div>
-            <div class="timeline-scale"><span>00:00</span><span data-duration>00:54</span></div></div>
+            <div class="timeline-scale"><span>00:00</span><span data-duration>00:00</span></div></div>
           </div>
         </section>
         <aside class="game-sidebar" aria-label="回合动态">
@@ -173,7 +173,8 @@
                 <circle cx="46" cy="140" r="8" /><circle cx="454" cy="140" r="8" />
               </svg>
               <div class="court-players" data-court-players></div>
-              <span class="court-ball" data-ball aria-hidden="true"></span>
+              <span class="court-ball" data-ball aria-hidden="true" hidden></span>
+              <p class="court-note" data-court-note hidden>当前片段暂无完整站位</p>
             </div>
             <footer class="court-legend"><span class="dal-key">DAL</span><span class="hou-key">HOU</span><time data-court-time>00:00</time></footer>
           </section>
@@ -181,7 +182,7 @@
             <header class="panel-heading"><h3>PLAY BY PLAY</h3><span><i class="live-dot"></i> 精彩播报</span></header>
             <div class="current-play" aria-live="polite" aria-atomic="true" data-current-play>00:00 · 回合开始</div>
             <div class="event-feed" data-event-feed tabindex="0" role="region" aria-label="比赛事件列表，可上下滚动"></div>
-            <footer class="feed-footer">11 个关键时刻 · 点击播报回看</footer>
+            <footer class="feed-footer" data-feed-footer>点击播报回看关键时刻</footer>
           </section>
         </aside>
         </div>
