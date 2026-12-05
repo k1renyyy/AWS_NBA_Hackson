@@ -73,52 +73,90 @@ main { max-width: 1600px; margin: auto; padding: 0 4.2%; }
 .is-embedded body { background: transparent; }
 .is-embedded .site-header, .is-embedded .intro, .is-embedded .page-footer { display: none; }
 .is-embedded main { max-width: none; padding: 0; }
+
+/* Reserve space for controls and scene choices; the picture scales without cropping. */
+body { height: 100svh; display: flex; flex-direction: column; }
+.site-header { height: 56px; flex-shrink: 0; }
+main { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.intro { padding: 16px 0 4px; align-items: center; }
+.intro h1 { font-size: 27px; letter-spacing: -.8px; }
+.eyebrow { margin-bottom: 4px; }
+.intro-copy { font-size: 12px; }
+.video-experience { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.viewer-heading { padding: 10px 16px; gap: 12px; flex-shrink: 0; }
+.viewer-heading h2 { font-size: 16px; margin-top: 3px; }
+.video-stage { flex: 1; min-height: 0; aspect-ratio: auto; }
+/* Absolute positioning prevents the video's intrinsic dimensions stretching the flex item. */
+.video-stage video { position: absolute; inset: 0; }
+.video-start { width: 86px; height: 86px; gap: 6px; }
+.watch-toolbar { padding: 7px 16px; gap: 12px; flex-shrink: 0; }
+.replay-button { padding: 6px 10px; }
+.clip-picker { margin: 0; flex-shrink: 0; }
+.clip-picker > header { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.clip-options { gap: 10px; }
+.clip-option { padding: 7px 10px; gap: 12px; min-height: 60px; }
+.clip-thumb { width: 72px; }
+.clip-copy small { margin-bottom: 3px; }
+.clip-copy strong { font-size: 12px; line-height: 1.5; }
+.clip-state { width: 14px; height: 14px; }
+.clip-option[aria-pressed=true] .clip-state { border-width: 4px; }
+.page-footer { margin: 0; padding: 6px 0 12px; flex-shrink: 0; }
+.is-embedded main { height: 100svh; }
 @media (max-width: 900px) {
   .brand span { display: none; }
-  .intro { align-items: flex-start; flex-direction: column; gap: 12px; }
-  .intro-copy { font-size: 12px; }
-  .viewer-heading h2 { font-size: 17px; }
-  .clip-thumb { width: 94px; }
-  .clip-option { gap: 12px; }
-  .clip-copy strong { font-size: 12px; }
-  .page-footer { flex-wrap: wrap; }
+  .intro-copy { display: none; }
+  .clip-thumb { width: 60px; }
+  .clip-option { gap: 8px; }
 }
 @media (max-width: 540px) {
-  .site-header { height: 70px; padding: 0 16px; }
+  .site-header { padding: 0 16px; }
   .brand { font-size: 22px; }
-  .site-header nav { gap: 17px; }
+  .site-header nav { gap: 14px; }
   .site-header nav a { font-size: 12px; }
-  main { padding: 0 16px; }
-  .intro { padding: 27px 0 24px; }
-  .intro h1 { font-size: 32px; letter-spacing: -1px; }
-  .intro h1 span { display: block; }
-  .intro-copy { font-size: 11px; }
-  .eyebrow { font-size: 8px; margin-bottom: 9px; }
-  .viewer-heading { align-items: flex-start; padding: 13px; gap: 10px; }
-  .viewer-heading h2 { font-size: 14px; }
+  main { padding: 0 16px; gap: 8px; }
+  .intro { padding-top: 12px; }
+  .intro h1 { font-size: 24px; }
+  .eyebrow { font-size: 9px; }
+  .viewer-heading { padding: 9px 11px; gap: 8px; }
+  .viewer-heading h2 { font-size: 13px; line-height: 1.5; }
   .tiny-label { font-size: 9px; letter-spacing: .5px; }
-  .hypothesis-badge { font-size: 9px; padding: 5px 7px; margin-top: 4px; }
-  .video-start { width: 74px; height: 74px; gap: 6px; }
-  .video-start > span { font-size: 19px; }
+  .hypothesis-badge { font-size: 10px; padding: 4px 6px; }
+  .video-start { width: 64px; height: 64px; gap: 4px; }
+  .video-start > span { font-size: 18px; }
   .video-start strong { font-size: 10px; }
-  .watch-toolbar { padding: 11px 12px; gap: 10px; }
-  .watch-hint { font-size: 10px; line-height: 1.8; }
+  .watch-toolbar { padding: 6px 10px; gap: 8px; }
+  .watch-hint { font-size: 10px; }
   .watch-hint > span { display: none; }
-  .replay-button { padding: 7px 8px; gap: 5px; font-size: 10px; }
-  .video-error { margin: 0 12px 12px; font-size: 11px; }
-  .clip-picker { margin-top: 20px; }
-  .clip-picker > header { gap: 8px; margin-bottom: 11px; }
-  .clip-picker h2 { font-size: 13px; }
-  .clip-picker > header > span { font-size: 9px; }
-  .clip-picker b { margin: 0 2px; }
-  .clip-options { gap: 10px; }
-  .clip-option { position: relative; display: block; padding: 7px; }
-  .clip-thumb { width: 100%; }
-  .clip-copy { padding: 9px 2px 3px; }
-  .clip-copy small { font-size: 8px; margin-bottom: 5px; }
-  .clip-copy strong { font-size: 11px; line-height: 1.7; }
-  .clip-state { position: absolute; right: 12px; top: 12px; background: #fff; width: 15px; height: 15px; }
-  .clip-option[aria-pressed=true] .clip-state { border-color: #ffd168; background: #172838; border-width: 4px; }
-  .page-footer { font-size: 9px; gap: 13px; }
-  .page-footer p { flex-basis: 100%; order: 3; font-size: 9px; }
+  .replay-button { padding: 6px; gap: 4px; font-size: 11px; }
+  .video-error { margin: 0 10px 8px; font-size: 11px; }
+  .clip-options { gap: 8px; }
+  .clip-option { padding: 8px; gap: 6px; }
+  .clip-thumb { display: none; }
+  .clip-copy small { font-size: 9px; }
+  .clip-copy strong { font-size: 12px; }
+  .clip-state { width: 12px; height: 12px; }
+  .clip-option[aria-pressed=true] .clip-state { border-width: 3px; }
+  .page-footer { flex-wrap: wrap; gap: 2px 12px; padding-bottom: 8px; }
+  .page-footer p { flex-basis: 100%; order: 3; }
+}
+@media (max-height: 480px) {
+  .site-header { height: 40px; }
+  .intro { padding: 2px 0; }
+  .intro h1 { font-size: 20px; }
+  .intro .eyebrow, .tiny-label { display: none; }
+  main { gap: 6px; }
+  .viewer-heading { padding: 5px 12px; }
+  .viewer-heading h2 { font-size: 13px; margin: 0; }
+  .hypothesis-badge { padding: 3px 6px; }
+  .watch-toolbar { padding: 3px 12px; }
+  .watch-hint { font-size: 11px; }
+  .replay-button { padding: 4px 8px; font-size: 11px; }
+  .clip-option { min-height: 46px; padding: 5px 10px; }
+  .clip-thumb { width: 48px; }
+  .clip-copy small { font-size: 9px; margin-bottom: 1px; }
+  .clip-copy strong { font-size: 11px; }
+  .page-footer { padding: 2px 0 4px; }
+  .video-start { width: 58px; height: 58px; gap: 3px; }
+  .video-start > span { font-size: 17px; }
+  .video-start strong { font-size: 10px; }
 }

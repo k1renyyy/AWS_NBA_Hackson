@@ -81,14 +81,9 @@
   selectClip(current);
 
   if (embedded) {
-    const main = document.querySelector("main");
-    const measure = () => send({ type: "courtside:parallel-size", height: Math.ceil(main.getBoundingClientRect().height) + 2 });
-    new ResizeObserver(measure).observe(main);
     window.addEventListener("message", (event) => {
       if (event.origin !== location.origin || event.source !== window.parent) return;
-      if (event.data?.type === "courtside:parallel-measure") measure();
       if (event.data?.type === "courtside:parallel-pause") video.pause();
     });
-    measure();
   }
 })();
