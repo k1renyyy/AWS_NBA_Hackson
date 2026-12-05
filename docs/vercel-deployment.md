@@ -66,4 +66,6 @@ npm run build
 
 2026-12-06 初版手动部署 `dpl_2Nm8DodVtCVp8HNo2sSuL7q3HMiZ` 已验证三段画面及非静音解说、四章节跳转、拖动、播放互斥、球员面板返回、全屏和桌面／手机单屏布局。自动部署沿用相同已确认媒体，后续构建与 Git 触发记录保存在本地 `artifacts/automatic-deployment/`。
 
+自动发布检查：不含本地忽略媒体和密钥的干净 Git 导出成功下载全部媒体，46 个输出文件逐字节匹配确认版；错误哈希和远端缺失对象均实测阻断构建，不产生 `dist`，也不使用本地备用媒体。Git 开发分支预览构建已成功，日志确认 7 个远端媒体全部通过校验、仅输出 46 个文件；发布运行时固定为 Node 24，避免后续自动跨大版本升级。
+
 配置依据：[Git 自动部署](https://vercel.com/docs/project-configuration/git-configuration)、[Vercel Blob](https://vercel.com/docs/vercel-blob)、[部署允许清单](https://vercel.com/docs/deployments/vercel-ignore)。

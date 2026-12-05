@@ -7,7 +7,7 @@
     "media:publish": "node --env-file-if-exists=.env.local scripts/publish-media.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "devDependencies": {
     "@vercel/blob": "2.4.0",
