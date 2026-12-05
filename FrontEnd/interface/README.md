@@ -39,7 +39,7 @@ python3 FrontEnd/interface/preview.py --port 4174
 
 球场图使用 `analysis.md` 的人工方位记录，四处关键帧映射到新成片时点。输出时间先映射回原片时间，因而解说定格期间球场点保持静止，运动片段才在相邻记录之间插值。未知球员位置隐藏，最后缺少完整站位的片段显示提示；这只是大致站位示意，未进行精确追踪。结尾比分随成片尾声显示为火箭 44 : 43 独行侠。球员面板与悬浮播放沿用原入口。
 
-2026-12-06，当前主回放与单屏平行世界已一并部署至 [Vercel 在线作品](https://aws-nba-hackson-v2.vercel.app/)。视频、解说和数据随本地 CLI 发布，后续更新需继续补齐被 Git 忽略的媒体；操作方式见 [部署说明](../../docs/vercel-deployment.md)。
+2026-12-06，当前主回放与单屏平行世界已一并部署至 [Vercel 在线作品](https://aws-nba-hackson-v2.vercel.app/)。`main` 更新后，Vercel 从仓库根目录构建，按 `deploy/media-manifest.json` 自动下载并校验 Blob 中的视频、海报和数据，再发布完整 `dist`。本地预览仍可使用上述制作脚本；更新成片时先运行媒体上传脚本，再提交对应清单，详见 [部署说明](../../docs/vercel-deployment.md)。
 
 本次本机 Chrome 验证通过：成片及海报/数据加载、HTTP Range 206、播放/静音/拖动、四个事件和头像跳转、定格期间站位静止、未知站位隐藏、结尾比分及回看、球员面板悬浮播放与返回保留进度；1366px 桌面和 390px 手机布局均已检查，手机四节点无横向滚动或标签重叠。证据在本地 `artifacts/frontend-v5-preview/`。
 

@@ -37,7 +37,7 @@ python3 FrontEnd/interface/prepare_parallel_preview.py
 python3 FrontEnd/interface/preview.py --port 4174
 ```
 
-准备脚本核对验证结果与 SHA-256 后，把 `screen-explained.mp4` 和 `catch-explained.mp4` 以及两张原帧海报复制到忽略目录 `FrontEnd/interface/assets/parallel-world/`。新克隆仓库需要补齐这些本地媒体；后续发布也需一并提供。
+准备脚本核对验证结果与 SHA-256 后，把 `screen-explained.mp4` 和 `catch-explained.mp4` 以及两张原帧海报复制到忽略目录 `FrontEnd/interface/assets/parallel-world/`。本地预览需要补齐这些媒体；线上自动构建按仓库中的媒体清单从 Vercel Blob 获取相同文件并核对哈希，不依赖本机素材。
 
 页面通过同源 iframe 复用视频视图：父容器按 `svh` 分配一屏高度，子页面使用弹性布局让视频占据剩余空间，不再发送内容高度消息，避免父子高度反馈。播放联动消息仍核对来源域和窗口。主页面已允许内嵌视频全屏。展示不调用模型或 AWS，没有改动后端结构。2026-12-06 已随主回放部署至 [Vercel 在线作品](https://aws-nba-hackson-v2.vercel.app/index.html#parallel-world)，发布方式见 [部署说明](vercel-deployment.md)。
 

@@ -1,16 +1,23 @@
-# Vercel 展示部署
+# Vercel 自动部署
 
-2026-12-06，将当前确认的主回放和单屏平行世界部署到独立 Vercel 项目。
+正式入口：https://aws-nba-hackson-v2.vercel.app/
 
-- 正式入口：https://aws-nba-hackson-v2.vercel.app/
-- 平行世界：https://aws-nba-hackson-v2.vercel.app/index.html#parallel-world
-- 项目：`kir-en/aws-nba-hackson-v2`
-- 部署 ID：`dpl_2Nm8DodVtCVp8HNo2sSuL7q3HMiZ`
-- 页面版本：`b72960d`，四章节真实回合及两段平行世界；发布配置另随当前开发分支保存。
+项目 `kir-en/aws-nba-hackson-v2` 关联 `k1renyyy/AWS_NBA_Hackson_v2`，生产分支为 `main`，项目 Root Directory 保持空（仓库根目录）。推送开发分支生成预览；PR 合并到 `main` 后，Vercel 自动构建并更新生产域名。
 
-## 发布内容
+## 代码与媒体如何一起发布
 
-部署目录为 `FrontEnd/interface`，使用静态文件托管，无需构建或服务器。`vercel.json` 固定静态配置；`.vercelignore` 显式允许网页、样式、脚本、本地头像、数据和当前成片。上传清单共 47 项（含 Vercel 配置），89,586,885 bytes。
+```text
+GitHub 提交（网页 + 媒体版本清单）
+  → Vercel 执行 node scripts/build-site.mjs
+  → 从公开 Blob 下载 7 个媒体与数据文件
+  → 校验每个文件的字节数和 SHA-256
+  → 输出 46 个网站运行文件到 dist
+  → 原子发布完整网站
+```
+
+`deploy/media-manifest.json` 明确列出 39 个 Git 内静态文件和 7 个云端媒体文件。构建不读取本地忽略的视频，不回退到旧 `dist`；任何下载、长度或哈希检查失败都会阻止发布。只有全部通过才生成 `dist`，因此构建失败时当前生产版本仍可继续使用。
+
+媒体存储为 Vercel Blob `courtside-v2-media`（`store_NZPTFWxk4YWPAEcn`，iad1，public）。每个文件使用 `releases/<SHA-256>/<文件名>`，不覆盖旧对象。版本清单只包含公开 URL、大小和哈希，不包含上传凭证。旧版本引用的媒体需要保留，以支持重新构建和回滚。
 
 | 成片 | 时长 | 内容 |
 | --- | --- | --- |
@@ -18,38 +25,45 @@
 | `assets/parallel-world/catch-explained.mp4` | 28.27 秒 | 接球后转移到底角的假设推演 |
 | `assets/parallel-world/screen-explained.mp4` | 27.90 秒 | 提前交球给顺下鲍威尔的假设推演 |
 
-解说已混入每段 MP4 的 AAC 音轨，观看时不调用 MiniMax、AWS 或其他后端。视频、三张海报和 `data/highlights.json` 仍被 Git 忽略，但通过本地 CLI 发布清单上传至 Vercel；原始比赛视频和制作材料不上传。
+解说已混入 MP4 的 AAC 音轨，不需要单独音频服务或运行时模型 API。浏览器仍从本站 `/assets/...` 和 `/data/...` 读取文件，视频进度、同源 iframe、全屏和音频行为保持一致。原始比赛录像、Python 工具、后端文件、密钥和制作材料不进入 `dist`，AWS 服务不参与发布。
 
-## 重新发布
+## 更新网页
 
-从仓库根目录执行。需要已有本地制作产物和 Vercel 登录；只有 Git 克隆的目录不含完整媒体，不能直接从 Git 自动构建替代此流程。
+修改页面后照常提交开发分支、检查 Vercel 预览，再通过 PR 合并到 `main`。媒体未变时无需重新上传：构建自动读取已提交的版本清单。无需本地视频、Blob 密钥或 npm 依赖即可构建：
 
 ```bash
-# 使用已验证的制作材料补齐网站媒体，不重新合成解说。
-python3 FrontEnd/interface/prepare_preview.py
-python3 FrontEnd/interface/prepare_parallel_preview.py
-
-# 首次关联目录；后续部署沿用本机 .vercel 配置。
-vercel link --cwd FrontEnd/interface --yes --project aws-nba-hackson-v2 --scope kir-en
-
-# 发布前核对：必须包含三段 MP4、海报、highlights.json 和 players.json。
-vercel deploy --cwd FrontEnd/interface --dry --format=json
-vercel deploy --cwd FrontEnd/interface --prod --yes --scope kir-en
+node scripts/build-site.mjs
 ```
 
-本机 `.vercel/` 与 `.env*` 由 Git 忽略且不在部署允许清单中。站点无需环境变量；CLI 关联时自动下载的 `.env.local` 不用于网站运行。
+输出位于 `dist/`。若本机通过 `HTTP_PROXY` / `HTTPS_PROXY` 联网，Node 24 可使用 `node --use-env-proxy scripts/build-site.mjs`；Vercel 构建无需该参数。
 
-GitHub 仓库现已关联 Vercel，生产跟踪分支为 `main`。因 Git 仓库不含成片，仓库根目录和前端目录的 `vercel.json` 均设置 `git.deploymentEnabled: false`：根配置覆盖当前 Git 项目根目录，前端配置同时覆盖本地发布目录。Git 推送不自动创建预览或生产部署，继续使用上述带完整媒体的 CLI 发布流程。媒体自动获取流程完成后，才移除此设置并启用 Git 自动部署。[配置依据](https://vercel.com/docs/project-configuration/git-configuration)
+根 `vercel.json` 统一设置构建命令、`dist` 输出及 Git 自动部署。根 `.vercelignore` 也限制 CLI 的上传范围。已移除旧的前端目录发布配置，避免直接上传本机文件和 Git 构建产生不同结果。
 
-配置依据：[Vercel 静态部署 CLI](https://vercel.com/docs/cli/deploy)、[部署文件允许清单](https://vercel.com/docs/deployments/vercel-ignore)。
+## 更新视频、解说或配套数据
 
-## 发布证据
+先按既有制作流程确认新成片，将三段视频、三张海报和匹配的 `highlights.json` 准备到本地前端目录；视频仍不提交到 Git。
 
-部署状态为 `READY`，生产域名已绑定。上传清单、部署响应、线上完整性和浏览器验证记录保存于本地忽略目录 `artifacts/vercel-deployment/`。
+```bash
+# 以下命令从仓库根目录执行；首次操作需要 Vercel 登录及项目权限。
+vercel link --yes --project aws-nba-hackson-v2 --scope kir-en
+vercel env pull .env.local --scope kir-en
+npm ci --ignore-scripts
+npm run media:publish
+npm run build
+```
 
-- 46 个运行文件公开访问通过。45 个文件完整下载后 SHA-256 与本地一致；主视频核对服务器 MD5 ETag、文件长度及首／中／尾片段，均与本地一致。本机网络下该 64 MB 文件的整段下载超过 120 秒，因此没有把完整下载记为通过。
-- 三段视频的首／中／尾共 9 次分段请求均返回 `206`，`video/mp4`、`Content-Range` 及返回字节均正确。
-- 使用本机既有网络代理、全新无登录 Chrome 上下文验证，生产域名无需 Vercel 登录。三段 1080p 视频均正常解码，解说段 WebAudio 采样均为非静音；这验证了浏览器音频输出，不等同于重新主观评价配音。
-- 主片四章节跳转、40 秒定位、播放暂停、球员面板返回后保留进度和音量、主片及内嵌视频全屏、平行世界两片切换归零、重播与播放互斥通过。1440×900 和 390×844 的平行世界保持单屏，无内部溢出；未发现脚本异常或缺失资源。
+`media:publish` 使用本机 `.env.local` 中的 Blob 上传凭证，上传新的不可变对象，复用已有同版本对象，最后一次性更新 `deploy/media-manifest.json`。它尊重本机既有 HTTP/HTTPS 代理。先完成整批上传和构建校验，再把清单与对应的页面改动一起提交；合并 `main` 后会自动上线完整内容。新增展示素材时同步维护清单。
 
-浏览器记录为 `online-verification.json`；传输记录为 `delivery-verification.json`；线上截图为 `online-replay-desktop.png`、`online-parallel-desktop.png`。网页验证复用了已确认成片，未重新调用语音 API 或修改后端。
+`.env.local`、`.vercel/`、`node_modules/`、本地媒体、构建输出和暂存目录均被 Git 忽略；自动构建只需要公开下载地址，不使用上传密钥。发布脚本的 SDK 是本地开发依赖，Vercel 的纯 Node 构建不安装依赖。
+
+## 回滚与故障
+
+- 下载失败、缺少文件或校验不一致：构建直接失败，修复清单或媒体后再次推送，不发布缺少视频的页面。
+- 回滚页面和媒体：回退到包含旧清单的已验证 Git 提交，或在 Vercel 将先前完整部署提升为生产。不要覆盖或删除旧清单引用的 Blob。
+- 手动排障发布也应从仓库根目录运行 `vercel deploy --prod`，仍执行同一构建流程；不再使用 `--cwd FrontEnd/interface`。
+
+## 验证记录
+
+2026-12-06 初版手动部署 `dpl_2Nm8DodVtCVp8HNo2sSuL7q3HMiZ` 已验证三段画面及非静音解说、四章节跳转、拖动、播放互斥、球员面板返回、全屏和桌面／手机单屏布局。自动部署沿用相同已确认媒体，后续构建与 Git 触发记录保存在本地 `artifacts/automatic-deployment/`。
+
+配置依据：[Git 自动部署](https://vercel.com/docs/project-configuration/git-configuration)、[Vercel Blob](https://vercel.com/docs/vercel-blob)、[部署允许清单](https://vercel.com/docs/deployments/vercel-ignore)。
