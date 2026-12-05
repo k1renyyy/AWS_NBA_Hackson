@@ -8,7 +8,8 @@
       content="COURTSIDE 篮球回合观察：通过视频和延伸解读，看懂一次跑动背后的选择。"
     />
     <title>COURTSIDE｜回合观察</title>
-    <link rel="stylesheet" href="./styles.css?v=chapter-cards-2" />
+    <link rel="stylesheet" href="./styles.css?v=parallel-inline-1" />
+    <link rel="stylesheet" href="./parallel-section.css?v=parallel-inline-1" />
   </head>
   <body>
     <header class="hero" aria-labelledby="hero-title">
@@ -95,7 +96,10 @@
       <section class="story__inner" aria-labelledby="story-title">
         <header class="broadcast-heading">
           <div><p class="section-kicker">THE GAME, CLOSER.</p><h2 id="story-title">COURTSIDE <span>REPLAY</span></h2></div>
-          <a class="sample-badge player-details-link" href="./players.html">Player Details <span aria-hidden="true">↗</span></a>
+          <div class="replay-actions">
+            <a class="parallel-entry" href="#parallel-world">探索平行世界 <span aria-hidden="true">↓</span></a>
+            <a class="sample-badge player-details-link" href="./players.html">Player Details <span aria-hidden="true">↗</span></a>
+          </div>
         </header>
         <div class="broadcast-grid">
         <section class="broadcast" aria-label="独行侠对阵火箭回合回放">
@@ -189,6 +193,15 @@
         </aside>
         </div>
 
+        <section class="parallel-section" id="parallel-world" aria-labelledby="parallel-world-title">
+          <header class="parallel-section__heading">
+            <div><p class="section-kicker">THE PLAY THAT COULD BE</p><h2 id="parallel-world-title">平行世界 <span>PARALLEL WORLD</span></h2><p class="parallel-section__intro">同一个瞬间，另一个选择。选一帧，看看另一条路线会带来什么。</p></div>
+            <a class="parallel-return" href="#story">↑ 返回真实回合</a>
+          </header>
+          <iframe class="parallel-section__frame" data-parallel-frame src="./parallel-world.html?embed=1&amp;v=parallel-inline-1" title="平行世界：关键帧选择与渐进路线预演" loading="lazy"></iframe>
+          <p class="parallel-section__note">假设路线用于理解选择，不代表真实赛况。分镜与路线待确认。</p>
+        </section>
+
         <footer class="page-footer">
           <span>COURTSIDE / 回合观察</span>
         </footer>
@@ -197,5 +210,6 @@
 
     <script src="./app.js?v=chapter-cards-2"></script>
     <script src="./player-panel.js?v=chapter-cards-2"></script>
+    <script src="./parallel-section.js?v=parallel-inline-1"></script>
   </body>
 </html>

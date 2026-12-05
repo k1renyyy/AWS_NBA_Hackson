@@ -1202,3 +1202,11 @@ main {
     animation:none!important;
   }
 }
+
+/* Reuse this view as a full-width home section without duplicate page chrome. */
+.is-embedded body { background: transparent; }
+.is-embedded .site-header,
+.is-embedded .intro,
+.is-embedded .match-context,
+.is-embedded .page-footer { display: none; }
+.is-embedded main { max-width: none; padding: 0; }

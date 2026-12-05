@@ -166,4 +166,22 @@
   // always explicitly requested, and every phase can be inspected manually.
   reducedMotion.addEventListener("change", () => { stopPlayback(); paused = false; update(); });
   selectScene(scene);
+
+  if (document.documentElement.classList.contains("is-embedded") && window.parent !== window) {
+    const main = document.querySelector("main");
+    const send = (message) => window.parent.postMessage(message, location.origin);
+    const measure = () => send({ type: "courtside:parallel-size", height: Math.ceil(main.getBoundingClientRect().height) + 2 });
+    new ResizeObserver(measure).observe(main);
+    main.addEventListener("click", (event) => {
+      if (event.target.closest("button")) send({ type: "courtside:parallel-interact" });
+    });
+    window.addEventListener("message", (event) => {
+      if (event.origin !== location.origin || event.source !== window.parent) return;
+      if (event.data?.type === "courtside:parallel-measure") measure();
+      if (event.data?.type === "courtside:parallel-pause" && playing) {
+        stopPlayback(); paused = true; update();
+      }
+    });
+    measure();
+  }
 })();

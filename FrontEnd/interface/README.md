@@ -16,7 +16,7 @@ python3 preview.py
 
 ## 平行世界交互设计稿（2026-12-06）
 
-平行世界另有独立的可点击设计稿：`http://localhost:4174/parallel-world.html`。运行 `python3 FrontEnd/interface/prepare_parallel_preview.py` 准备两张原片定格后，可切换关键帧、对照原画面、播放/暂停渐进路线并逐步查看防守回应。它不改变主回放页；路线是待确认的设计示例，尚未制作平行世界成片或配音。详见 [设计说明](../../docs/parallel-world-frontend-design.md)。
+平行世界已作为完整板块放在主页面 **COURTSIDE REPLAY 下方**：`http://localhost:4174/index.html#parallel-world`，回放标题旁也提供“探索平行世界”快捷入口。运行 `python3 FrontEnd/interface/prepare_parallel_preview.py` 准备两张原片定格后，可在同页切换关键帧、对照原画面、播放/暂停渐进路线并逐步查看防守回应；主视频与预演互相暂停，返回回放时保留视频进度与音量。板块复用独立设计页并自动调整高度，避免内部滚动和样式互相影响。路线是待确认的设计示例，尚未制作平行世界成片或配音。详见 [设计说明](../../docs/parallel-world-frontend-design.md)。
 
 ## 当前确认版接入（2026-12-05）
 
