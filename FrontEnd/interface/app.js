@@ -421,7 +421,7 @@ function updateGameState(seconds, duration) {
   }
 }
 
-fetch("./data/highlights.json")
+fetch("./data/highlights.json", { cache: "no-store" })
   .then(response => { if (!response.ok) throw new Error("高光数据载入失败"); return response.json(); })
   .then(renderHighlights)
   .catch(() => {

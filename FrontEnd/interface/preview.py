@@ -7,7 +7,15 @@ from pathlib import Path
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Preview files are edited in place. Never mix cached JS/CSS with new HTML.
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def send_head(self):
+        # Old browser caches may still send a validator after the policy changes.
+        if "If-Modified-Since" in self.headers:
+            del self.headers["If-Modified-Since"]
         self.bytes_remaining = None
         requested = self.headers.get("Range")
         path = Path(self.translate_path(self.path))
