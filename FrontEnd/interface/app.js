@@ -196,6 +196,7 @@ let roster = [];
 let dots = [];
 let activeMoment = -1;
 const pins = document.querySelector("[data-moment-pins]");
+const markers = document.querySelector("[data-moment-markers]");
 const feed = document.querySelector("[data-event-feed]");
 const currentPlay = document.querySelector("[data-current-play]");
 const courtPlayers = document.querySelector("[data-court-players]");
@@ -261,6 +262,14 @@ function seekToMoment(moment) {
   updateTimeline();
 }
 
+function replayMoment(moment) {
+  seekToMoment(moment);
+  video.play().catch(() => {
+    if (subtitle) { subtitle.classList.remove("sr-only"); subtitle.textContent = "请点击播放按钮继续观看。"; }
+  });
+  player.querySelector(".media-player__viewport").scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+
 function renderHighlights(data) {
   highlightData = data;
   roster = data.roster;
@@ -273,7 +282,7 @@ function renderHighlights(data) {
       iconId, style: data.event_style_registry[iconId], team: actor.id.startsWith("A") ? "dal" : "hou" };
   });
   courtMoments = (data.court_keyframes ?? []).map(frame => ({ frame, positions: positionsForFrame(frame), seconds: frame.source_ms / 1000 }));
-  pins.replaceChildren(); feed.replaceChildren(); courtPlayers.replaceChildren();
+  pins.replaceChildren(); markers.replaceChildren(); feed.replaceChildren(); courtPlayers.replaceChildren();
   roster.forEach((person, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -291,24 +300,32 @@ function renderHighlights(data) {
     courtPlayers.append(dot);
   });
   dots = [...courtPlayers.children];
-  const laneEnds = [-Infinity, -Infinity];
   moments.forEach((moment, index) => {
     const pct = moment.seconds / (data.video.duration_ms / 1000) * 100;
-    const lane = laneEnds[0] + 8 < pct ? 0 : 1;
-    laneEnds[lane] = pct;
+    const chapter = moment.frame.chapter ?? { label: moment.style.label.split(" /")[0], title: moment.frame.title, summary: moment.frame.state.summary };
+    const number = String(index + 1).padStart(2, "0");
+    const marker = document.createElement("button");
+    marker.type = "button";
+    marker.className = "timeline-marker";
+    marker.style.setProperty("--position", `${pct}%`);
+    marker.style.setProperty("--event", moment.style.color);
+    marker.textContent = number;
+    marker.setAttribute("aria-label", `回看章节 ${number}，${formatTime(moment.seconds)}，${chapter.title}`);
+    marker.addEventListener("click", () => replayMoment(moment));
+    markers.append(marker);
     const pin = document.createElement("button");
     pin.type = "button";
-    pin.className = `moment-pin ${moment.team} ${moment.iconId === "shot" || moment.iconId === "score" ? "moment-pin--shot" : ""}`;
-    pin.style.setProperty("--position", `${pct}%`);
+    pin.className = `moment-card ${moment.team}`;
     pin.style.setProperty("--event", moment.style.color);
-    pin.style.setProperty("--lane-offset", `${lane * 84}px`);
-    pin.setAttribute("aria-label", `跳转 ${formatTime(moment.seconds)}，${moment.actor.name}，${moment.frame.title}`);
-    pin.setAttribute("aria-describedby", `moment-tooltip-${index}`);
-    pin.innerHTML = `<span class="pin-type"><b aria-hidden="true">${eventSymbols[moment.iconId]}</b>${escapeHtml(moment.style.label.split(" /")[0])}</span>
-      <span class="pin-portrait"><img src="${portrait(moment.actor.id)}" alt="" /></span>
-      <span class="moment-tooltip" id="moment-tooltip-${index}" role="tooltip"><small>${formatTime(moment.seconds)} / 原片 ${formatTime(moment.frame.source_ms / 1000)}</small><strong>${escapeHtml(moment.actor.name)}</strong><br />${escapeHtml(moment.frame.title)}<small>${escapeHtml(moment.frame.state.summary)}</small></span>`;
+    pin.setAttribute("aria-label", `回看 ${formatTime(moment.seconds)}，${chapter.title}`);
+    pin.setAttribute("aria-describedby", `chapter-description-${index}`);
+    pin.innerHTML = `<span class="moment-card__meta"><span>${number} · ${escapeHtml(chapter.label)}</span><time>${formatTime(moment.seconds)}</time></span>
+      <span class="moment-card__player"><img src="${portrait(moment.actor.id)}" alt="" /><span>${escapeHtml(moment.actor.name)}</span></span>
+      <strong class="moment-card__title">${escapeHtml(chapter.title)}</strong>
+      <span class="moment-card__summary" id="chapter-description-${index}">${escapeHtml(chapter.summary)}</span>
+      <span class="moment-card__footer"><span data-chapter-state>点击回看</span><span aria-hidden="true">↗</span></span>`;
     imageFallback(pin.querySelector("img"));
-    pin.addEventListener("click", () => seekToMoment(moment));
+    pin.addEventListener("click", () => replayMoment(moment));
     pins.append(pin);
     const row = document.createElement("button");
     row.type = "button"; row.className = `feed-event ${moment.team}`;
@@ -390,10 +407,12 @@ function updateGameState(seconds, duration) {
   activeMoment = activeKey;
   currentPlay.className = `current-play ${isOutro || index < 0 ? "dal" : moment.team}`;
   currentPlay.textContent = isOutro ? `${outro.title} · ${outro.summary}` : index < 0 ? "00:00 · 回合开始" : `${formatTime(moment.seconds)} · ${moment.actor.name} · ${moment.frame.title}`;
-  [pins, feed].forEach(container => [...container.children].forEach((item, i) => {
+  [pins, markers, feed].forEach(container => [...container.children].forEach((item, i) => {
     item.classList.toggle("is-active", !isOutro && i === index);
     if (!isOutro && i === index) item.setAttribute("aria-current", "true");
     else item.removeAttribute("aria-current");
+    const label = item.querySelector("[data-chapter-state]");
+    if (label) label.textContent = !isOutro && i === index ? "当前片段 · 再看一次" : "点击回看";
   }));
   const row = feed.children[index];
   if (!row || isOutro) return;

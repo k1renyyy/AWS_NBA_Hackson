@@ -151,14 +151,16 @@
           </div>
         </section>
 
-          <div class="play-timeline">
-            <div class="timeline-heading"><span>KEY MOMENTS <small class="slow-key" data-analysis-key>红色段落 · 定格解说</small></span><span data-moment-count>载入高光…</span></div>
+          <div class="play-timeline has-moment-cards">
+            <div class="timeline-heading"><div><h3>看懂这次进攻</h3><p>点击任一卡片，回看对应画面与解说。</p></div><span data-moment-count>载入高光…</span></div>
+            <div class="timeline-legend"><small class="slow-key" data-analysis-key>红色段落 · 定格解说</small></div>
             <div class="timeline-scroll"><div class="timeline-track">
               <div class="slow-motion-segments" data-slow-segments aria-label="红色代表定格解说区间"></div>
               <label class="progress-control"><span class="sr-only">视频进度</span><input data-progress type="range" min="0" max="100" value="0" step="0.1" aria-valuetext="00:00" /></label>
-              <div data-moment-pins></div>
+              <div data-moment-markers></div>
             </div>
             <div class="timeline-scale"><span>00:00</span><span data-duration>00:00</span></div></div>
+            <div class="moment-cards" data-moment-pins aria-label="回合解读章节"></div>
           </div>
         </section>
         <aside class="game-sidebar" aria-label="回合动态">

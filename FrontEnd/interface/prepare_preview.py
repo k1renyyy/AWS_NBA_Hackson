@@ -33,6 +33,16 @@ EVENTS = [
     (13500, "contested_three", "A3", ["A3", "D3", "D4"], "shot",
      "克里斯蒂三分出手，面对卡佩拉正面封堵和史密斯侧后方追防。"),
 ]
+CHAPTERS = [
+    {"label": "突破分球", "title": "突破分球，外线防守迅速补上",
+     "summary": "威廉姆斯突破后找到克里斯蒂，但史密斯已扑上来，接到球并不代表获得空位。"},
+    {"label": "延续进攻", "title": "鲍威尔护住球，进攻得以延续",
+     "summary": "近筐进攻受阻后，鲍威尔护住球权；克里斯蒂拉开位置，准备再次接应。"},
+    {"label": "掩护横移", "title": "借掩护横移，追防仍未摆脱",
+     "summary": "进攻时间只剩约3.5秒。克里斯蒂借鲍威尔掩护向中路横移，史密斯仍紧跟。"},
+    {"label": "受扰出手", "title": "双人干扰，三分出手",
+     "summary": "卡佩拉正面举手封堵，史密斯从侧后方追赶；克里斯蒂在双重干扰下出手三分。"},
+]
 
 
 def sha256(path):
@@ -130,6 +140,7 @@ def build_data(manifest, roster, court_frames):
         court_frame["source_ms"] = source_ms
         state = dict(court_frame["state"], summary=summary)
         keyframes.append({"id": freeze["id"], "title": freeze["title"],
+                          "chapter": CHAPTERS[len(keyframes)],
                           "source_ms": source_ms, "notes_source_ms": notes_ms,
                           "output_time_ms": start, "output_start_ms": start,
                           "output_end_ms": end, "players": copy.deepcopy(court_frame["players"]),
