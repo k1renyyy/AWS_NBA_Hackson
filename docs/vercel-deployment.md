@@ -39,6 +39,8 @@ vercel deploy --cwd FrontEnd/interface --prod --yes --scope kir-en
 
 本机 `.vercel/` 与 `.env*` 由 Git 忽略且不在部署允许清单中。站点无需环境变量；CLI 关联时自动下载的 `.env.local` 不用于网站运行。
 
+GitHub 仓库现已关联 Vercel，生产跟踪分支为 `main`。因 Git 仓库不含成片，仓库根目录和前端目录的 `vercel.json` 均设置 `git.deploymentEnabled: false`：根配置覆盖当前 Git 项目根目录，前端配置同时覆盖本地发布目录。Git 推送不自动创建预览或生产部署，继续使用上述带完整媒体的 CLI 发布流程。媒体自动获取流程完成后，才移除此设置并启用 Git 自动部署。[配置依据](https://vercel.com/docs/project-configuration/git-configuration)
+
 配置依据：[Vercel 静态部署 CLI](https://vercel.com/docs/cli/deploy)、[部署文件允许清单](https://vercel.com/docs/deployments/vercel-ignore)。
 
 ## 发布证据
