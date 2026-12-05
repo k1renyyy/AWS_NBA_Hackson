@@ -14,9 +14,11 @@ python3 preview.py
 
 本地预览统一返回 `Cache-Control: no-store`，避免页面与脚本更新不同步；修改 `preview.py` 后需要重启服务。首页 CSS/JS 引用附带同一版本参数，以绕过启用此策略前已缓存的旧资源。高光 JSON 也按最新内容读取。
 
-## 平行世界交互设计稿（2026-12-06）
+## 平行世界解说视频（2026-12-06）
 
-平行世界已作为完整板块放在主页面 **COURTSIDE REPLAY 下方**：`http://localhost:4174/index.html#parallel-world`，回放标题旁也提供“探索平行世界”快捷入口。运行 `python3 FrontEnd/interface/prepare_parallel_preview.py` 准备两张原片定格后，可在同页切换关键帧、对照原画面、播放/暂停渐进路线并逐步查看防守回应；主视频与预演互相暂停，返回回放时保留视频进度与音量。板块复用独立设计页并自动调整高度，避免内部滚动和样式互相影响。路线是待确认的设计示例，尚未制作平行世界成片或配音。详见 [设计说明](../../docs/parallel-world-frontend-design.md)。
+平行世界位于主页面 **COURTSIDE REPLAY 下方**：`http://localhost:4174/index.html#parallel-world`，回放标题旁有快捷入口。按用户反馈，已从“原图箭头 + 右栏阅读”改为**解说配合预渲染关键帧视频**：全宽播放器、两张选片卡，人物光圈、大箭头、假设传球虚线及防守回应随解说依次出现，字幕直接烧录在画面中。
+
+两段首版分别演示“接球后转移给底角佛拉格”和“提前交球给顺下鲍威尔”，沿用 MiniMax A「沉稳高管」；假设标识始终可见，不展示必然得分。运行 `python3 FrontEnd/interface/prepare_parallel_preview.py` 会检查本地媒体已验证且哈希匹配，再安装两段视频和原帧海报。媒体仍被 Git 忽略，新克隆仓库需补齐制作产物。主视频与平行世界视频互相暂停，返回回放保留原视频进度与音量；支持原生进度、音量和全屏控件。详见 [制作与设计说明](../../docs/parallel-world-frontend-design.md)。
 
 ## 当前确认版接入（2026-12-05）
 
