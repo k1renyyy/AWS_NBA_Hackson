@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COURTSIDE｜平行世界</title>
+    <meta name="description" content="回到关键帧，用另一条路线重新理解一次进攻选择。" />
+    <link rel="stylesheet" href="./parallel-world.css?v=parallel-design-1" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html#story" aria-label="COURTSIDE 返回真实回合">COURTSIDE<span>回合观察</span></a>
+      <nav aria-label="回合视角"><a href="./index.html#story">真实回合</a><a class="active" href="#explore" aria-current="page">平行世界 <span>↗</span></a></nav>
+      <span class="design-label">交互设计稿</span>
+    </header>
+    <main id="explore">
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow">THE PLAY THAT COULD BE</p><h1 id="page-title">同一个瞬间，<span>另一个选择。</span></h1></div>
+        <p class="intro-copy">回到进攻的分岔点。<br />换一条路线，看看机会与防守会如何变化。</p>
+      </section>
+      <div class="match-context"><span><img src="./assets/mavericks.svg" alt="" /> DAL <i>vs</i> HOU <img src="./assets/rockets.svg" alt="" /></span><span>第二节 <b>·</b> 一次进攻，两种视角</span><span class="context-tag">假设推演</span></div>
+      <div class="workspace">
+        <section class="visual-column" aria-label="关键帧路线预演">
+          <header class="viewer-heading"><div><span class="tiny-label">从这里改变选择</span><h2 data-frame-title>借掩护启动的瞬间</h2></div><div class="view-switch" role="group" aria-label="画面对照"><button type="button" data-mode="original" aria-pressed="false">原始画面</button><button type="button" data-mode="alternative" aria-pressed="true">另一种选择</button></div></header>
+          <div class="stage" data-stage data-step="1">
+            <img class="frame-image" data-frame-image src="./assets/parallel-world/screen.png" alt="克里斯蒂借鲍威尔掩护启动时的原片定格" />
+            <svg class="tactics" data-tactics viewBox="0 0 1920 1080" role="img" aria-label="假设配合与防守反应示意"></svg>
+            <div class="frame-meta"><span class="freeze-dot"></span><span>原片 <time data-source-time>00:11.75</time></span></div>
+            <span class="hypothesis-badge" data-view-badge>假设推演 · 路线示意</span>
+            <div class="stage-caption"><span data-caption-index>02 / 03</span><p data-caption>先形成接球点，再尝试把球送到防守身后。</p></div>
+            <p class="asset-error" data-asset-error hidden>关键帧图片尚未载入，暂时无法预演。</p>
+          </div>
+          <div class="transport"><button class="play-button" type="button" data-play><span data-play-icon aria-hidden="true">▶</span><span data-play-label>播放完整预演</span></button><div class="step-track" role="group" aria-label="分步查看推演"><button type="button" data-step-button="0"><span>01</span>看清局面</button><button type="button" data-step-button="1" aria-current="step"><span>02</span>换一条路线</button><button type="button" data-step-button="2"><span>03</span>防守会怎样</button></div><button class="reset-button" type="button" data-reset aria-label="重置到第一步" title="重置到第一步">↺</button></div>
+          <div class="visual-key" aria-label="图形含义"><span><i class="key-line pass"></i>假设传球</span><span><i class="key-line move"></i>假设跑动</span><span><i class="key-line defense"></i>可能的防守</span><span class="visual-key-note">路线逐步呈现，点击步骤可单独查看</span></div>
+          <section class="frame-picker" aria-labelledby="picker-title"><header><h2 id="picker-title">选择一个决策瞬间</h2><span>02 个精选关键帧 <b>·</b> 时间来自原片</span></header><div class="frame-options" data-frame-options></div></section>
+        </section>
+        <aside class="scenario" aria-labelledby="scenario-title">
+          <div class="scenario-top"><p class="eyebrow">WHAT IF · 另一种选择</p><span class="scenario-number" data-scenario-number>02</span></div>
+          <h2 id="scenario-title" data-scenario-title>如果提前交球，<br />让鲍威尔顺下？</h2>
+          <p class="scenario-deck" data-scenario-deck>把持球人的压力，变成两个人的配合问题。</p>
+          <div class="original-choice"><span>实际发生</span><p data-original-choice>克里斯蒂借掩护横移，随后在两人干扰下出手三分。</p></div>
+          <div class="choice-pair" data-choice-pair></div>
+          <div class="reading" aria-live="polite" aria-atomic="true"><span class="reading-label" data-reading-label>02 / 换一条路线</span><h3 data-reading-title>先有接球点，再有传球路线</h3><p data-reading-body></p></div>
+          <div class="clock-note"><span>这次选择的约束</span><strong data-clock>约 3.5 秒</strong><p data-constraint>进攻时间很短，接球与终结必须连续完成。</p></div>
+        </aside>
+      </div>
+      <section class="takeaways" aria-labelledby="takeaways-title"><header><p class="eyebrow">READ THE TRADE-OFF</p><h2 id="takeaways-title">换一个选择，也换一组难题。</h2></header><div class="takeaway-grid"><article><span class="takeaway-icon opportunity">↗</span><div><h3>可能的机会</h3><p data-opportunity></p></div></article><article><span class="takeaway-icon condition">◇</span><div><h3>成立的条件</h3><p data-condition></p></div></article><article><span class="takeaway-icon risk">↔</span><div><h3>防守的回应</h3><p data-risk></p></div></article></div></section>
+      <footer class="page-footer"><span>COURTSIDE <b>/</b> 每个回合，值得再看一眼。</span><p>假设路线用于理解选择，不代表真实赛况。分镜与路线待确认。</p><a href="./index.html#story">返回真实回合 ↗</a></footer>
+    </main>
+    <script src="./parallel-world.js?v=parallel-design-1"></script>
+  </body>
+</html>
