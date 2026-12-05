@@ -8,7 +8,8 @@
       content="COURTSIDE 篮球回合观察：通过视频和延伸解读，看懂一次跑动背后的选择。"
     />
     <title>COURTSIDE｜回合观察</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=parallel-inline-1" />
+    <link rel="stylesheet" href="./parallel-section.css?v=parallel-single-screen-1" />
   </head>
   <body>
     <header class="hero" aria-labelledby="hero-title">
@@ -95,7 +96,10 @@
       <section class="story__inner" aria-labelledby="story-title">
         <header class="broadcast-heading">
           <div><p class="section-kicker">THE GAME, CLOSER.</p><h2 id="story-title">COURTSIDE <span>REPLAY</span></h2></div>
-          <a class="sample-badge player-details-link" href="./players.html">Player Details <span aria-hidden="true">↗</span></a>
+          <div class="replay-actions">
+            <a class="parallel-entry" href="#parallel-world">探索平行世界 <span aria-hidden="true">↓</span></a>
+            <a class="sample-badge player-details-link" href="./players.html">Player Details <span aria-hidden="true">↗</span></a>
+          </div>
         </header>
         <div class="broadcast-grid">
         <section class="broadcast" aria-label="独行侠对阵火箭回合回放">
@@ -140,7 +144,7 @@
               </svg>
             </button>
 
-            <span class="media-time" data-time>00:00 / 00:54</span>
+            <span class="media-time" data-time>00:00 / 00:00</span>
 
 
             <button class="icon-button" type="button" data-action="fullscreen" aria-label="全屏播放">
@@ -151,14 +155,16 @@
           </div>
         </section>
 
-          <div class="play-timeline">
-            <div class="timeline-heading"><span>KEY MOMENTS <small class="slow-key">红色段落 · 0.25× 慢放</small></span><span data-moment-count>载入高光…</span></div>
+          <div class="play-timeline has-moment-cards">
+            <div class="timeline-heading"><div><h3>看懂这次进攻</h3><p>点击任一卡片，回看对应画面与解说。</p></div><span data-moment-count>载入高光…</span></div>
+            <div class="timeline-legend"><small class="slow-key" data-analysis-key>红色段落 · 定格解说</small></div>
             <div class="timeline-scroll"><div class="timeline-track">
-              <div class="slow-motion-segments" data-slow-segments aria-label="红色代表慢放区间"></div>
+              <div class="slow-motion-segments" data-slow-segments aria-label="红色代表定格解说区间"></div>
               <label class="progress-control"><span class="sr-only">视频进度</span><input data-progress type="range" min="0" max="100" value="0" step="0.1" aria-valuetext="00:00" /></label>
-              <div data-moment-pins></div>
+              <div data-moment-markers></div>
             </div>
-            <div class="timeline-scale"><span>00:00</span><span data-duration>00:54</span></div></div>
+            <div class="timeline-scale"><span>00:00</span><span data-duration>00:00</span></div></div>
+            <div class="moment-cards" data-moment-pins aria-label="回合解读章节"></div>
           </div>
         </section>
         <aside class="game-sidebar" aria-label="回合动态">
@@ -173,7 +179,8 @@
                 <circle cx="46" cy="140" r="8" /><circle cx="454" cy="140" r="8" />
               </svg>
               <div class="court-players" data-court-players></div>
-              <span class="court-ball" data-ball aria-hidden="true"></span>
+              <span class="court-ball" data-ball aria-hidden="true" hidden></span>
+              <p class="court-note" data-court-note hidden>当前片段暂无完整站位</p>
             </div>
             <footer class="court-legend"><span class="dal-key">DAL</span><span class="hou-key">HOU</span><time data-court-time>00:00</time></footer>
           </section>
@@ -181,10 +188,19 @@
             <header class="panel-heading"><h3>PLAY BY PLAY</h3><span><i class="live-dot"></i> 精彩播报</span></header>
             <div class="current-play" aria-live="polite" aria-atomic="true" data-current-play>00:00 · 回合开始</div>
             <div class="event-feed" data-event-feed tabindex="0" role="region" aria-label="比赛事件列表，可上下滚动"></div>
-            <footer class="feed-footer">11 个关键时刻 · 点击播报回看</footer>
+            <footer class="feed-footer" data-feed-footer>点击播报回看关键时刻</footer>
           </section>
         </aside>
         </div>
+
+        <section class="parallel-section" id="parallel-world" aria-labelledby="parallel-world-title">
+          <header class="parallel-section__heading">
+            <div><p class="section-kicker">THE PLAY THAT COULD BE</p><h2 id="parallel-world-title">平行世界 <span>PARALLEL WORLD</span></h2><p class="parallel-section__intro">听解说，看另一种选择。球员、路线和防守回应，跟着声音逐步呈现。</p></div>
+            <a class="parallel-return" href="#story">↑ 返回真实回合</a>
+          </header>
+          <iframe class="parallel-section__frame" data-parallel-frame src="./parallel-world.html?embed=1&amp;v=parallel-single-screen-1" title="平行世界：关键帧解说视频" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <p class="parallel-section__note">假设推演用于理解选择，不代表真实赛况。当前为首版解说预览。</p>
+        </section>
 
         <footer class="page-footer">
           <span>COURTSIDE / 回合观察</span>
@@ -192,7 +208,8 @@
       </section>
     </main>
 
-    <script src="./app.js"></script>
-    <script src="./player-panel.js"></script>
+    <script src="./app.js?v=chapter-cards-2"></script>
+    <script src="./player-panel.js?v=chapter-cards-2"></script>
+    <script src="./parallel-section.js?v=parallel-single-screen-1"></script>
   </body>
 </html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COURTSIDE｜平行世界</title>
+    <meta name="description" content="听解说，看另一种选择：在关键帧上跟随球员标记和渐进路线，理解一次假设进攻。" />
+    <script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('is-embedded');</script>
+    <link rel="stylesheet" href="./parallel-world.css?v=parallel-single-screen-1" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html#story" aria-label="COURTSIDE 返回真实回合">COURTSIDE<span>回合观察</span></a>
+      <nav aria-label="回合视角"><a href="./index.html#story">真实回合</a><a class="active" href="#explore" aria-current="page">平行世界 <span>↗</span></a></nav>
+    </header>
+    <main id="explore">
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow">THE PLAY THAT COULD BE</p><h1 id="page-title">听解说，<span>看另一种选择。</span></h1></div>
+        <p class="intro-copy">回到关键帧，让画面带着你看懂另一条路线。</p>
+      </section>
+      <section class="video-experience" aria-labelledby="video-title">
+        <header class="viewer-heading">
+          <div><span class="tiny-label">平行世界 · 解说回放</span><h2 id="video-title" data-video-title>如果提前交球，让鲍威尔顺下？</h2></div>
+          <span class="hypothesis-badge">假设推演</span>
+        </header>
+        <div class="video-stage">
+          <video data-parallel-video controls playsinline preload="metadata" poster="./assets/parallel-world/screen.png" aria-label="平行世界解说视频：如果提前交球，让鲍威尔顺下？">
+            当前浏览器不支持视频播放。
+          </video>
+          <button class="video-start" type="button" data-video-start aria-label="播放解说视频"><span aria-hidden="true">▶</span><strong>播放解说</strong></button>
+        </div>
+        <div class="watch-toolbar">
+          <p class="watch-hint"><span aria-hidden="true">◖))</span> 开启声音，跟着解说看路线逐步展开</p>
+          <button type="button" class="replay-button" data-video-replay><span aria-hidden="true">↺</span> 重新播放</button>
+        </div>
+        <p class="video-error" data-video-error role="status" hidden>这段视频暂时无法加载，请刷新页面后重试。</p>
+      </section>
+      <section class="clip-picker" aria-labelledby="picker-title">
+        <header><h2 id="picker-title">选择一个决策瞬间</h2><span>原片关键帧 <b>·</b> 两种假设选择</span></header>
+        <div class="clip-options" data-clip-options></div>
+      </section>
+      <footer class="page-footer"><span>COURTSIDE <b>/</b> 每个回合，值得再看一眼。</span><p>假设推演用于理解选择，不代表真实赛况。</p><a href="./index.html#story">返回真实回合 ↗</a></footer>
+    </main>
+    <script src="./parallel-world.js?v=parallel-single-screen-1"></script>
+  </body>
+</html>

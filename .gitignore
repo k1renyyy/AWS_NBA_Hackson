@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+.vercel/
 .aws/
 *.pem
 *.key
@@ -36,3 +37,4 @@ TestScripts/
 /FrontEnd/interface/assets/highlights.mp4
 /FrontEnd/interface/assets/highlights-poster.png
 /FrontEnd/interface/data/highlights.json
+/FrontEnd/interface/assets/parallel-world/
