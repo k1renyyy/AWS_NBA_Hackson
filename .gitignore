@@ -1,0 +1,38 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+# Dependencies and build/cache output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+cdk.out/
+.next/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+# Local media and runtime artifacts (use S3)
+*.mov
+*.m4s
+*.webm
+*.mp3
+*.wav
+artifacts/
+tmp/
+LocalTest/
+.vscode/
+TestScripts/
+# Local rendered submission artifacts
+/results/
+
+# Frontend local highlights (rendered from results)
+/FrontEnd/interface/assets/highlights.mp4
+/FrontEnd/interface/assets/highlights-poster.png
+/FrontEnd/interface/data/highlights.json

@@ -1,0 +1,1272 @@
+{
+  "season": "2025–26",
+  "seasonType": "常规赛",
+  "population": 261,
+  "sources": [
+    "Data/statistics/win_impact_2025-26_regular_season.csv",
+    "Data/statistics/player_gravity_2025-26_regular_season.csv",
+    "Data/statistics/shot_difficulty_2025-26_regular_season.csv"
+  ],
+  "players": [
+    {
+      "id": "201142",
+      "name": "凯文·杜兰特",
+      "team": "HOU",
+      "position": "F",
+      "avatar": "./assets/players/201142.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/201142.png",
+      "games": 78,
+      "minutes": 36.4,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 26.0,
+          "percentile": 96.2,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 5.5,
+          "percentile": 73.6,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 4.8,
+          "percentile": 84.3,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": 0.85,
+          "percentile": 98.7,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 1.57,
+          "percentile": 91.0,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 2.33,
+          "percentile": 95.6,
+          "sample": 261
+        }
+      ],
+      "gravity": 16.237,
+      "fg": 0.52,
+      "aboveExpected": 0.087
+    },
+    {
+      "id": "1630578",
+      "name": "阿尔佩伦·申京",
+      "team": "HOU",
+      "position": "C",
+      "avatar": "./assets/players/1630578.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1630578.png",
+      "games": 72,
+      "minutes": 33.3,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 20.4,
+          "percentile": 88.7,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 8.9,
+          "percentile": 95.8,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 6.2,
+          "percentile": 92.7,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.11,
+          "percentile": 31.6,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 1.93,
+          "percentile": 96.0,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 2.22,
+          "percentile": 94.1,
+          "sample": 261
+        }
+      ],
+      "gravity": 0.093,
+      "fg": 0.519,
+      "aboveExpected": 0.002
+    },
+    {
+      "id": "1642843",
+      "name": "库珀·弗拉格",
+      "team": "DAL",
+      "position": "F",
+      "avatar": "./assets/players/1642843.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1642843.png",
+      "games": 70,
+      "minutes": 33.6,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 21.0,
+          "percentile": 90.0,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 6.7,
+          "percentile": 83.7,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 4.5,
+          "percentile": 82.6,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.2,
+          "percentile": 13.2,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 1.77,
+          "percentile": 93.7,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 2.31,
+          "percentile": 95.0,
+          "sample": 261
+        }
+      ],
+      "gravity": 3.828,
+      "fg": 0.468,
+      "aboveExpected": -0.013
+    },
+    {
+      "id": "1641708",
+      "name": "阿门·汤普森",
+      "team": "HOU",
+      "position": "G-F",
+      "avatar": "./assets/players/1641708.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1641708.png",
+      "games": 79,
+      "minutes": 37.4,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 18.3,
+          "percentile": 83.7,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 7.8,
+          "percentile": 91.4,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 5.3,
+          "percentile": 87.4,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.26,
+          "percentile": 8.0,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 1.49,
+          "percentile": 89.7,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 2.16,
+          "percentile": 91.8,
+          "sample": 261
+        }
+      ],
+      "gravity": -4.593,
+      "fg": 0.534,
+      "aboveExpected": -0.053
+    },
+    {
+      "id": "1631095",
+      "name": "贾巴里·史密斯",
+      "team": "HOU",
+      "position": "F",
+      "avatar": "./assets/players/1631095.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1631095.png",
+      "games": 77,
+      "minutes": 35.1,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 15.8,
+          "percentile": 77.6,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 6.9,
+          "percentile": 86.0,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.9,
+          "percentile": 42.5,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.16,
+          "percentile": 19.0,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.54,
+          "percentile": 48.1,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 2.2,
+          "percentile": 93.7,
+          "sample": 261
+        }
+      ],
+      "gravity": 2.881,
+      "fg": 0.45,
+      "aboveExpected": -0.011
+    },
+    {
+      "id": "1629655",
+      "name": "丹尼尔·加福德",
+      "team": "DAL",
+      "position": "F-C",
+      "avatar": "./assets/players/1629655.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1629655.png",
+      "games": 55,
+      "minutes": 21.7,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 9.5,
+          "percentile": 42.5,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 6.9,
+          "percentile": 86.0,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.1,
+          "percentile": 15.7,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": 0.24,
+          "percentile": 89.1,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.33,
+          "percentile": 26.2,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.7,
+          "percentile": 73.0,
+          "sample": 261
+        }
+      ],
+      "gravity": null,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "1630230",
+      "name": "纳吉·马绍尔",
+      "team": "DAL",
+      "position": "F",
+      "avatar": "./assets/players/1630230.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1630230.png",
+      "games": 74,
+      "minutes": 29.5,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 15.2,
+          "percentile": 75.3,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 4.7,
+          "percentile": 60.3,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 3.3,
+          "percentile": 69.5,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": 0.05,
+          "percentile": 66.5,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.95,
+          "percentile": 75.9,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.68,
+          "percentile": 71.8,
+          "sample": 261
+        }
+      ],
+      "gravity": -2.455,
+      "fg": 0.51,
+      "aboveExpected": 0.027
+    },
+    {
+      "id": "1642263",
+      "name": "里德·谢泼德",
+      "team": "HOU",
+      "position": "G",
+      "avatar": "./assets/players/1642263.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1642263.png",
+      "games": 82,
+      "minutes": 26.2,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 13.5,
+          "percentile": 67.0,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 2.9,
+          "percentile": 24.5,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 3.4,
+          "percentile": 71.8,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.12,
+          "percentile": 28.5,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.98,
+          "percentile": 76.8,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.44,
+          "percentile": 57.5,
+          "sample": 261
+        }
+      ],
+      "gravity": 6.243,
+      "fg": 0.43,
+      "aboveExpected": 0.024
+    },
+    {
+      "id": "1631108",
+      "name": "马克斯·克里斯蒂",
+      "team": "DAL",
+      "position": "G",
+      "avatar": "./assets/players/1631108.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1631108.png",
+      "games": 77,
+      "minutes": 29.1,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 12.3,
+          "percentile": 61.3,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 3.2,
+          "percentile": 30.8,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 2.0,
+          "percentile": 45.6,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": 0.1,
+          "percentile": 75.9,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.57,
+          "percentile": 51.9,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.58,
+          "percentile": 66.5,
+          "sample": 261
+        }
+      ],
+      "gravity": 3.931,
+      "fg": 0.441,
+      "aboveExpected": 0.017
+    },
+    {
+      "id": "1629023",
+      "name": "PJ·华盛顿",
+      "team": "DAL",
+      "position": "F",
+      "avatar": "./assets/players/1629023.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1629023.png",
+      "games": 56,
+      "minutes": 30.9,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 14.2,
+          "percentile": 71.1,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 7.0,
+          "percentile": 87.4,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.8,
+          "percentile": 40.0,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.54,
+          "percentile": 0.4,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.58,
+          "percentile": 52.9,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 2.42,
+          "percentile": 97.7,
+          "sample": 261
+        }
+      ],
+      "gravity": null,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "1630314",
+      "name": "布兰登·威廉姆斯",
+      "team": "DAL",
+      "position": "G",
+      "avatar": "./assets/players/1630314.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1630314.png",
+      "games": 66,
+      "minutes": 22.2,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 13.0,
+          "percentile": 64.4,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 2.9,
+          "percentile": 24.5,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 3.9,
+          "percentile": 80.1,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.07,
+          "percentile": 43.3,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 1.07,
+          "percentile": 80.5,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.16,
+          "percentile": 40.0,
+          "sample": 261
+        }
+      ],
+      "gravity": -1.37,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "1642948",
+      "name": "莱恩·内姆布哈德",
+      "team": "DAL",
+      "position": "G",
+      "avatar": "./assets/players/1642948.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1642948.png",
+      "games": 60,
+      "minutes": 19.5,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 6.6,
+          "percentile": 19.5,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 2.2,
+          "percentile": 9.4,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 5.3,
+          "percentile": 87.4,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.08,
+          "percentile": 40.6,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.94,
+          "percentile": 75.1,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 0.83,
+          "percentile": 16.9,
+          "sample": 261
+        }
+      ],
+      "gravity": -2.147,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "1628963",
+      "name": "马文·巴格利三世",
+      "team": "DAL",
+      "position": "F-C",
+      "avatar": "./assets/players/1628963.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1628963.png",
+      "games": 60,
+      "minutes": 20.0,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 10.5,
+          "percentile": 49.4,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 6.1,
+          "percentile": 80.3,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.4,
+          "percentile": 27.0,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": 0.13,
+          "percentile": 79.5,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.3,
+          "percentile": 23.2,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.11,
+          "percentile": 35.2,
+          "sample": 261
+        }
+      ],
+      "gravity": -6.29,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "1631106",
+      "name": "塔里·伊森",
+      "team": "HOU",
+      "position": "F",
+      "avatar": "./assets/players/1631106.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1631106.png",
+      "games": 60,
+      "minutes": 25.9,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 10.5,
+          "percentile": 49.4,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 6.3,
+          "percentile": 81.4,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.5,
+          "percentile": 31.2,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.54,
+          "percentile": 0.4,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.6,
+          "percentile": 53.8,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.65,
+          "percentile": 71.5,
+          "sample": 261
+        }
+      ],
+      "gravity": 0.547,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "203991",
+      "name": "克林特·卡佩拉",
+      "team": "HOU",
+      "position": "C",
+      "avatar": "./assets/players/203991.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/203991.png",
+      "games": 75,
+      "minutes": 12.3,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 3.8,
+          "percentile": 2.3,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 4.6,
+          "percentile": 59.8,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 0.7,
+          "percentile": 3.6,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.13,
+          "percentile": 25.9,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.18,
+          "percentile": 5.7,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 0.94,
+          "percentile": 23.0,
+          "sample": 261
+        }
+      ],
+      "gravity": -4.381,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "203114",
+      "name": "克里斯·米德尔顿",
+      "team": "DAL",
+      "position": "F",
+      "avatar": "./assets/players/203114.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/203114.png",
+      "games": 63,
+      "minutes": 22.8,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 10.2,
+          "percentile": 47.1,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 3.7,
+          "percentile": 43.3,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 2.8,
+          "percentile": 63.0,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": 0.07,
+          "percentile": 71.3,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.74,
+          "percentile": 63.2,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.0,
+          "percentile": 28.7,
+          "sample": 261
+        }
+      ],
+      "gravity": 2.808,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "1629006",
+      "name": "约什·奥科吉",
+      "team": "HOU",
+      "position": "G",
+      "avatar": "./assets/players/1629006.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1629006.png",
+      "games": 78,
+      "minutes": 17.4,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 4.5,
+          "percentile": 7.3,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 2.6,
+          "percentile": 18.6,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 0.9,
+          "percentile": 10.3,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.14,
+          "percentile": 24.3,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.24,
+          "percentile": 14.0,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 0.8,
+          "percentile": 14.4,
+          "sample": 261
+        }
+      ],
+      "gravity": -1.133,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "202691",
+      "name": "克莱·汤普森",
+      "team": "DAL",
+      "position": "G",
+      "avatar": "./assets/players/202691.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/202691.png",
+      "games": 69,
+      "minutes": 21.7,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 11.7,
+          "percentile": 56.1,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 2.1,
+          "percentile": 8.6,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.4,
+          "percentile": 27.0,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.04,
+          "percentile": 50.6,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.36,
+          "percentile": 29.9,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 1.05,
+          "percentile": 32.4,
+          "sample": 261
+        }
+      ],
+      "gravity": 12.209,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "203939",
+      "name": "德怀特·鲍威尔",
+      "team": "DAL",
+      "position": "F-C",
+      "avatar": "./assets/players/203939.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/203939.png",
+      "games": 62,
+      "minutes": 14.6,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 3.4,
+          "percentile": 1.3,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 4.1,
+          "percentile": 52.5,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.1,
+          "percentile": 15.7,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": 0.03,
+          "percentile": 64.0,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.18,
+          "percentile": 5.7,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 0.63,
+          "percentile": 7.5,
+          "sample": 261
+        }
+      ],
+      "gravity": -10.149,
+      "fg": null,
+      "aboveExpected": null
+    },
+    {
+      "id": "1628997",
+      "name": "凯莱布·马丁",
+      "team": "DAL",
+      "position": "F",
+      "avatar": "./assets/players/1628997.png",
+      "avatarSource": "https://res.nba.cn/media/img/players/head/1040x760/1628997.png",
+      "games": 58,
+      "minutes": 14.8,
+      "metrics": [
+        {
+          "key": "PTS",
+          "label": "得分",
+          "unit": "分 / 场",
+          "value": 3.9,
+          "percentile": 2.9,
+          "sample": 261
+        },
+        {
+          "key": "REB",
+          "label": "篮板",
+          "unit": "个 / 场",
+          "value": 2.5,
+          "percentile": 15.7,
+          "sample": 261
+        },
+        {
+          "key": "AST",
+          "label": "助攻",
+          "unit": "次 / 场",
+          "value": 1.4,
+          "percentile": 27.0,
+          "sample": 261
+        },
+        {
+          "key": "SHOT_LVG",
+          "label": "投篮影响",
+          "unit": "影响力值",
+          "value": -0.12,
+          "percentile": 28.5,
+          "sample": 261
+        },
+        {
+          "key": "CREATION_LVG",
+          "label": "创造机会",
+          "unit": "影响力值",
+          "value": 0.29,
+          "percentile": 21.5,
+          "sample": 261
+        },
+        {
+          "key": "DEF_LVG",
+          "label": "防守影响",
+          "unit": "影响力值",
+          "value": 0.71,
+          "percentile": 10.7,
+          "sample": 261
+        }
+      ],
+      "gravity": -1.917,
+      "fg": null,
+      "aboveExpected": null
+    }
+  ]
+}

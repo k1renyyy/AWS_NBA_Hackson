@@ -1,0 +1,387 @@
+const player = document.querySelector("[data-media-player]");
+const video = player?.querySelector("[data-video]");
+const progress = document.querySelector("[data-progress]");
+const time = player?.querySelector("[data-time]");
+const subtitle = player?.querySelector("[data-subtitle]");
+const carousel = document.querySelector("[data-carousel]");
+const carouselTrack = carousel?.querySelector("[data-carousel-track]");
+const carouselSlides = [...(carousel?.querySelectorAll("[data-carousel-slide]") ?? [])];
+const carouselDots = [...(carousel?.querySelectorAll("[data-carousel-dot]") ?? [])];
+const carouselCurrent = carousel?.querySelector("[data-carousel-current]");
+
+let carouselIndex = 0;
+let carouselTimer;
+let dragStartX = null;
+let dragDeltaX = 0;
+
+const icons = {
+  play: '<path d="m8 5 11 7-11 7Z" />',
+  pause: '<path d="M8 5h3v14H8zM14 5h3v14h-3z" />',
+  volume:
+    '<path d="M4 10v4h4l5 4V6L8 10H4Z" /><path d="M16 9c1.8 1.6 1.8 4.4 0 6M18.5 6.5c3.4 3 3.4 8 0 11" />',
+  muted:
+    '<path d="M4 10v4h4l5 4V6L8 10H4Z" /><path d="m17 10 4 4M21 10l-4 4" />',
+};
+
+function formatTime(value) {
+  if (!Number.isFinite(value)) return "00:00";
+  const minutes = Math.floor(value / 60);
+  const seconds = Math.floor(value % 60);
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function updatePlayState() {
+  if (!video || !player) return;
+  const isPlaying = !video.paused && !video.ended;
+  player.classList.toggle("is-playing", isPlaying);
+
+  player.querySelectorAll('[data-action="toggle"]').forEach((button) => {
+    const icon = button.querySelector("svg");
+    button.setAttribute("aria-label", isPlaying ? "暂停视频" : "播放视频");
+    if (icon) icon.innerHTML = isPlaying ? icons.pause : icons.play;
+  });
+
+
+}
+
+function updateTimeline() {
+  if (!video || !progress || !time) return;
+  const duration = Number.isFinite(video.duration) ? video.duration : (highlightData?.video.duration_ms ?? 0) / 1000;
+  const percentage = duration ? (video.currentTime / duration) * 100 : 0;
+  progress.value = String(percentage);
+  progress.style.setProperty("--progress", `${percentage}%`);
+  time.textContent = `${formatTime(video.currentTime)} / ${formatTime(duration)}`;
+  progress.setAttribute("aria-valuetext", `${formatTime(video.currentTime)} / ${formatTime(duration)}`);
+  updateGameState(video.currentTime, duration);
+}
+
+function toggleVideo() {
+  if (!video) return;
+  if (video.paused || video.ended) {
+    video.play().catch(() => {
+      if (subtitle) { subtitle.classList.remove("sr-only"); subtitle.textContent = "视频暂不可用，请检查视频地址后重试。"; }
+    });
+  } else {
+    video.pause();
+  }
+}
+
+function showPoster(nextIndex, restart = true) {
+  if (!carouselTrack || !carouselSlides.length) return;
+  carouselIndex = (nextIndex + carouselSlides.length) % carouselSlides.length;
+  carouselTrack.style.transform = `translateX(-${carouselIndex * 100}%)`;
+
+  carouselSlides.forEach((slide, index) => {
+    slide.setAttribute("aria-hidden", String(index !== carouselIndex));
+  });
+
+  carouselDots.forEach((dot, index) => {
+    const isCurrent = index === carouselIndex;
+    dot.classList.toggle("is-active", isCurrent);
+    if (isCurrent) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+
+  if (carouselCurrent) {
+    carouselCurrent.textContent = String(carouselIndex + 1).padStart(2, "0");
+  }
+
+  if (restart) schedulePosterAdvance();
+}
+
+function schedulePosterAdvance() {
+  window.clearTimeout(carouselTimer);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  carouselTimer = window.setTimeout(() => showPoster(carouselIndex + 1), 5500);
+}
+
+carousel?.querySelector("[data-carousel-previous]")?.addEventListener("click", () => {
+  showPoster(carouselIndex - 1);
+});
+
+carousel?.querySelector("[data-carousel-next]")?.addEventListener("click", () => {
+  showPoster(carouselIndex + 1);
+});
+
+carouselDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => showPoster(index));
+});
+
+carousel?.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") showPoster(carouselIndex - 1);
+  if (event.key === "ArrowRight") showPoster(carouselIndex + 1);
+});
+
+carousel?.addEventListener("pointerdown", (event) => {
+  if (event.target.closest("button")) return;
+  dragStartX = event.clientX;
+  dragDeltaX = 0;
+  carousel.classList.add("is-dragging");
+  carousel.setPointerCapture?.(event.pointerId);
+  window.clearTimeout(carouselTimer);
+});
+
+carousel?.addEventListener("pointermove", (event) => {
+  if (dragStartX === null || !carouselTrack) return;
+  dragDeltaX = event.clientX - dragStartX;
+  carouselTrack.style.transform = `translateX(calc(-${carouselIndex * 100}% + ${dragDeltaX}px))`;
+});
+
+function finishPosterDrag() {
+  if (dragStartX === null) return;
+  carousel?.classList.remove("is-dragging");
+  if (Math.abs(dragDeltaX) > 52) {
+    showPoster(carouselIndex + (dragDeltaX < 0 ? 1 : -1));
+  } else {
+    showPoster(carouselIndex);
+  }
+  dragStartX = null;
+  dragDeltaX = 0;
+}
+
+carousel?.addEventListener("pointerup", finishPosterDrag);
+carousel?.addEventListener("pointercancel", finishPosterDrag);
+carousel?.addEventListener("mouseenter", () => window.clearTimeout(carouselTimer));
+carousel?.addEventListener("mouseleave", schedulePosterAdvance);
+carousel?.addEventListener("focusin", () => window.clearTimeout(carouselTimer));
+carousel?.addEventListener("focusout", schedulePosterAdvance);
+
+player?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-action]");
+  if (!button || !video) return;
+
+  const action = button.dataset.action;
+  if (action === "toggle") toggleVideo();
+
+  if (action === "mute") {
+    video.muted = !video.muted;
+    const icon = button.querySelector("svg");
+    button.setAttribute("aria-label", video.muted ? "取消静音" : "静音");
+    if (icon) icon.innerHTML = video.muted ? icons.muted : icons.volume;
+  }
+
+  if (action === "fullscreen") {
+    const target = player.querySelector(".media-player__viewport");
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+    } else {
+      target?.requestFullscreen?.();
+    }
+  }
+});
+
+progress?.addEventListener("input", () => {
+  if (!video || !Number.isFinite(video.duration)) return;
+  video.currentTime = (Number(progress.value) / 100) * video.duration;
+  updateTimeline();
+});
+
+video?.addEventListener("play", updatePlayState);
+video?.addEventListener("pause", updatePlayState);
+video?.addEventListener("ended", updatePlayState);
+video?.addEventListener("timeupdate", updateTimeline);
+video?.addEventListener("loadedmetadata", updateTimeline);
+
+document.querySelectorAll("[data-scroll-to]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.getElementById(button.dataset.scrollTo)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
+});
+
+// Original-source timestamps differ from the slowed delivery timeline.
+let highlightData = null;
+let moments = [];
+let roster = [];
+let dots = [];
+let activeMoment = -1;
+const pins = document.querySelector("[data-moment-pins]");
+const feed = document.querySelector("[data-event-feed]");
+const currentPlay = document.querySelector("[data-current-play]");
+const courtPlayers = document.querySelector("[data-court-players]");
+const avatarIds = { A1: 1630314, A2: 203939, A3: 1631108, A4: 1642843, A5: 1629023,
+  D1: 1629006, D2: 1641708, D3: 203991, D4: 1631095, D5: 201142 };
+const eventSymbols = { ball: "●", pass: "⇢", screen: "⊥", cut: "↗", defend: "◇", shot: "◎", recover: "↻", fall: "↓", score: "+3" };
+const eventIcons = { screen_setup: "screen", pass_intent: "pass", pass_received: "pass",
+  contested_finish: "shot", possession_recovered: "recover", possession_reorganized: "ball",
+  screen_and_pressure: "cut", shot_preparation: "shot", contested_three: "shot",
+  after_shot_contact: "fall", score_confirmed: "score" };
+const fallbackPositions = [[57,31],[77,40],[65,77],[88,83],[88,16],[64,31],[77,31],[85,46],[72,74],[83,23]];
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const portrait = id => `./assets/players/${avatarIds[id]}.png`;
+function imageFallback(image) {
+  image.addEventListener("error", () => { image.src = "./assets/player-placeholder.svg"; }, { once: true });
+}
+
+// Court terms give a schematic half-court position, rather than a camera projection.
+function courtPosition(person, previous, index) {
+  const text = person?.court_position ?? "";
+  if (!text || /未知|之外/.test(text)) return previous ?? fallbackPositions[index];
+  let x = 73, y = text.includes("远侧") ? 29 : text.includes("近侧") ? 72 : 46;
+  if (/底角/.test(text)) x = 89;
+  else if (/篮下|篮筐|限制区/.test(text)) x = 88;
+  else if (/禁区/.test(text)) x = /外沿|边缘/.test(text) ? 76 : 83;
+  else if (/弧顶|高位|左侧外线|左侧弧线/.test(text)) x = 55;
+  else if (/三分|外线|右翼|左翼|外围/.test(text)) x = 65;
+  else if (/罚球/.test(text)) x = 71;
+  if (/左翼/.test(text)) y = 28;
+  if (/右底角/.test(text)) y = 84;
+  if (/边线外|地面/.test(text)) { x = 63; y = 89; }
+  // Small stable offsets keep opposing jerseys readable in the same area.
+  x += index >= 5 ? 2 : -2;
+  y += (index % 5 - 2) * 2;
+  return [Math.max(7, Math.min(94, x)), Math.max(9, Math.min(91, y))];
+}
+
+function seekToMoment(moment) {
+  if (!Number.isFinite(video?.duration)) return;
+  video.currentTime = Math.max(0, Math.min(video.duration, moment.seconds));
+  updateTimeline();
+}
+
+function renderHighlights(data) {
+  highlightData = data;
+  roster = data.roster;
+  let previous = fallbackPositions;
+  moments = data.keyframes.map(frame => {
+    const actor = roster.find(person => person.id === frame.event.primary_actor_id);
+    const positions = roster.map((person, index) => courtPosition(frame.players.find(p => p.id === person.id), previous[index], index));
+    previous = positions;
+    const iconId = eventIcons[frame.event.type] ?? "ball";
+    return { frame, actor, positions, seconds: frame.output_time_ms / 1000,
+      start: frame.output_start_ms / 1000, end: frame.output_end_ms / 1000,
+      iconId, style: data.event_style_registry[iconId], team: actor.id.startsWith("A") ? "dal" : "hou" };
+  });
+  pins.replaceChildren(); feed.replaceChildren(); courtPlayers.replaceChildren();
+  roster.forEach((person, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = `court-player ${person.id.startsWith("A") ? "dal" : "hou"}`;
+    dot.dataset.playerId = person.id;
+    dot.setAttribute("aria-label", `${person.name} · #${person.jersey} · 大致站位`);
+    dot.setAttribute("aria-describedby", `court-profile-${person.id}`);
+    dot.innerHTML = `<span class="court-player__number">${escapeHtml(person.jersey)}</span>
+      <span class="court-player__effect" aria-hidden="true"></span>
+      <span class="court-profile" id="court-profile-${person.id}" role="tooltip">
+        <img src="${portrait(person.id)}" alt="${escapeHtml(person.name)}头像" />
+        <strong>${escapeHtml(person.name)}</strong><small>${person.id.startsWith("A") ? "DAL" : "HOU"} · #${escapeHtml(person.jersey)}</small>
+      </span>`;
+    imageFallback(dot.querySelector("img"));
+    courtPlayers.append(dot);
+  });
+  dots = [...courtPlayers.children];
+  const laneEnds = [-Infinity, -Infinity];
+  moments.forEach((moment, index) => {
+    const pct = moment.seconds / (data.video.duration_ms / 1000) * 100;
+    const lane = laneEnds[0] + 8 < pct ? 0 : 1;
+    laneEnds[lane] = pct;
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = `moment-pin ${moment.team} ${moment.iconId === "shot" || moment.iconId === "score" ? "moment-pin--shot" : ""}`;
+    pin.style.setProperty("--position", `${pct}%`);
+    pin.style.setProperty("--event", moment.style.color);
+    pin.style.setProperty("--lane-offset", `${lane * 84}px`);
+    pin.setAttribute("aria-label", `跳转 ${formatTime(moment.seconds)}，${moment.actor.name}，${moment.frame.title}`);
+    pin.setAttribute("aria-describedby", `moment-tooltip-${index}`);
+    pin.innerHTML = `<span class="pin-type"><b aria-hidden="true">${eventSymbols[moment.iconId]}</b>${escapeHtml(moment.style.label.split(" /")[0])}</span>
+      <span class="pin-portrait"><img src="${portrait(moment.actor.id)}" alt="" /></span>
+      <span class="moment-tooltip" id="moment-tooltip-${index}" role="tooltip"><small>${formatTime(moment.seconds)} / 原片 ${formatTime(moment.frame.source_ms / 1000)}</small><strong>${escapeHtml(moment.actor.name)}</strong><br />${escapeHtml(moment.frame.title)}<small>${escapeHtml(moment.frame.state.summary)}</small></span>`;
+    imageFallback(pin.querySelector("img"));
+    pin.addEventListener("click", () => seekToMoment(moment));
+    pins.append(pin);
+    const row = document.createElement("button");
+    row.type = "button"; row.className = `feed-event ${moment.team}`;
+    row.setAttribute("aria-label", `回看 ${formatTime(moment.seconds)}，${moment.frame.title}`);
+    row.innerHTML = `<time>${formatTime(moment.seconds)}</time><i aria-hidden="true" style="background:${moment.style.color}"></i><span><strong>${escapeHtml(moment.frame.title)}</strong><small>${escapeHtml(moment.actor.name)} · ${escapeHtml(moment.frame.state.summary)}</small></span><span aria-hidden="true">↗</span>`;
+    row.addEventListener("click", () => seekToMoment(moment)); feed.append(row);
+  });
+  const bands = document.querySelector("[data-slow-segments]");
+  bands.replaceChildren();
+  data.video.segments.filter(segment => segment.type === "slow_motion").forEach(segment => {
+    const band = document.createElement("span");
+    band.className = "slow-motion-segment";
+    band.style.left = `${segment.output_start_ms / data.video.duration_ms * 100}%`;
+    band.style.width = `${(segment.output_end_ms - segment.output_start_ms) / data.video.duration_ms * 100}%`;
+    band.title = `${formatTime(segment.output_start_ms / 1000)}–${formatTime(segment.output_end_ms / 1000)} · 0.25× 慢放`;
+    bands.append(band);
+  });
+  document.querySelector("[data-moment-count]").textContent = `${moments.length} PLAYS`;
+  activeMoment = -1;
+  updateTimeline();
+}
+
+function updateGameState(seconds, duration) {
+  document.querySelector("[data-duration]").textContent = formatTime(duration);
+  document.querySelector("[data-court-time]").textContent = formatTime(seconds);
+  if (!moments.length) return;
+  const index = Math.max(0, moments.findLastIndex(moment => seconds + .02 >= moment.seconds));
+  const moment = moments[index];
+  const next = moments[index + 1];
+  const blend = next ? Math.max(0, Math.min(1, (seconds - moment.seconds) / (next.seconds - moment.seconds))) : 0;
+  const positions = moment.positions.map((point, i) => next ? point.map((value, axis) => value + (next.positions[i][axis] - value) * blend) : point);
+  const effectIsCurrent = seconds >= moment.start && seconds <= moment.end;
+  dots.forEach((dot, i) => {
+    const id = roster[i].id;
+    const focus = moment.frame.event.actor_ids.includes(id);
+    const marker = moment.frame.visualization.focus_markers.find(m => m.player_id === id);
+    dot.style.left = `${positions[i][0]}%`; dot.style.top = `${positions[i][1]}%`;
+    dot.classList.toggle("profile-right", positions[i][0] > 65);
+    dot.classList.toggle("profile-below", positions[i][1] < 45);
+    dot.classList.toggle("is-active", focus);
+    dot.classList.toggle("is-shooting", effectIsCurrent && id === moment.frame.state.shooter_id);
+    dot.classList.toggle("is-defending", effectIsCurrent && marker?.icon_id === "defend");
+    const actorIndex = roster.findIndex(r => r.id === moment.actor.id);
+    const opponent = positions[actorIndex];
+    dot.style.setProperty("--defense-angle", `${Math.atan2((opponent[1] - positions[i][1]) * 280, (opponent[0] - positions[i][0]) * 500) * 180 / Math.PI}deg`);
+  });
+  const ballId = moment.frame.state.ball_handler_id ?? moment.frame.state.shooter_id;
+  const ballIndex = roster.findIndex(r => r.id === ballId);
+  const ball = document.querySelector("[data-ball]");
+  ball.hidden = ballIndex < 0;
+  if (ballIndex >= 0) { ball.style.left = `${positions[ballIndex][0] + 3}%`; ball.style.top = `${positions[ballIndex][1] + 3}%`; }
+  if (index === activeMoment) return;
+  activeMoment = index;
+  currentPlay.className = `current-play ${moment.team}`;
+  currentPlay.textContent = `${formatTime(moment.seconds)} · ${moment.actor.name} · ${moment.frame.title}`;
+  [pins, feed].forEach(container => [...container.children].forEach((item, i) => {
+    item.classList.toggle("is-active", i === index);
+    if (i === index) item.setAttribute("aria-current", "true");
+    else item.removeAttribute("aria-current");
+  }));
+  const row = feed.children[index];
+  if (row.offsetTop < feed.scrollTop || row.offsetTop + row.offsetHeight > feed.scrollTop + feed.clientHeight) {
+    feed.scrollTop = row.offsetTop - feed.clientHeight / 2 + row.offsetHeight / 2;
+  }
+}
+
+fetch("./data/highlights.json")
+  .then(response => { if (!response.ok) throw new Error("高光数据载入失败"); return response.json(); })
+  .then(renderHighlights)
+  .catch(() => {
+    currentPlay.textContent = "高光信息暂不可用，请刷新页面重试。";
+    document.querySelector("[data-moment-count]").textContent = "数据未载入";
+  });
+video?.addEventListener("click", toggleVideo);
+video?.addEventListener("error", () => {
+  subtitle?.classList.remove("sr-only");
+  if (subtitle) subtitle.textContent = "视频暂不可用，请检查视频地址后重试。";
+});
+updatePlayState();
+updateTimeline();
+showPoster(0);
+
+// Re-entering the hero restarts its rightward entrance, including back navigation.
+const heroCopy = document.querySelector(".hero__copy");
+if (heroCopy && "IntersectionObserver" in window) {
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .3) heroCopy.classList.add("is-in-view");
+    else if (!entry.isIntersecting) heroCopy.classList.remove("is-in-view");
+  }, { threshold: [0, .3] });
+  heroObserver.observe(heroCopy);
+  window.addEventListener("pageshow", () => {
+    heroCopy.classList.remove("is-in-view");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const bounds = heroCopy.getBoundingClientRect();
+      if (bounds.bottom > 0 && bounds.top < innerHeight) heroCopy.classList.add("is-in-view");
+    }));
+  });
+}

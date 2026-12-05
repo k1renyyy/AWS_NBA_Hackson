@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="COURTSIDE 篮球回合观察：通过视频和延伸解读，看懂一次跑动背后的选择。"
+    />
+    <title>COURTSIDE｜回合观察</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <div class="hero__brand">
+          <span class="hero__watermark" aria-hidden="true">Team 22</span>
+          <p class="eyebrow"><span>COURTSIDE</span> / 回合观察</p>
+        </div>
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <h1 id="hero-title">ALL HEART.<br /><span>ALL HUSTLE.</span></h1>
+        <button class="start-button" type="button" data-scroll-to="story">
+          <span>START</span>
+          <svg viewBox="0 0 28 18" aria-hidden="true">
+            <path d="M1 9h24M18 2l7 7-7 7" />
+          </svg>
+        </button>
+
+        <div class="hero__court" aria-hidden="true">
+          <span class="hero__court-line"></span>
+          <span class="hero__court-arc"></span>
+        </div>
+
+      </div>
+
+      <div class="poster-carousel" data-carousel tabindex="0" aria-label="比赛攻防近景轮播">
+        <div class="poster-carousel__viewport">
+          <div class="poster-carousel__track" data-carousel-track>
+            <article class="poster-slide poster-slide--read" data-carousel-slide aria-hidden="false">
+              <div class="poster-slide__copy">
+                <p>POSSESSION STUDY · 01</p>
+                <h2>READ THE<br />DEFENSE</h2>
+                <span>PAUL GEORGE · ANTHONY TOLLIVER</span>
+              </div>
+              <img src="./assets/matchup-read.jpg" alt="Paul George 持球突破 Anthony Tolliver 防守的比赛近景" />
+              <span class="poster-slide__number" aria-hidden="true">01</span>
+            </article>
+
+            <article class="poster-slide poster-slide--drive" data-carousel-slide aria-hidden="true">
+              <div class="poster-slide__copy">
+                <p>POSSESSION STUDY · 02</p>
+                <h2>ATTACK<br />THE GAP</h2>
+                <span>TRACY McGRADY · COURTNEY LEE</span>
+              </div>
+              <img src="./assets/matchup-drive.jpg" alt="Tracy McGrady 持球面对 Courtney Lee 防守的比赛近景" />
+              <span class="poster-slide__number" aria-hidden="true">02</span>
+            </article>
+
+            <article class="poster-slide poster-slide--contact" data-carousel-slide aria-hidden="true">
+              <div class="poster-slide__copy">
+                <p>POSSESSION STUDY · 03</p>
+                <h2>WIN THE<br />CONTACT</h2>
+                <span>NIKOLA PEKOVIĆ · ANTHONY DAVIS</span>
+              </div>
+              <img src="./assets/matchup-contact.jpg" alt="Nikola Peković 背身持球对抗 Anthony Davis 防守的比赛近景" />
+              <span class="poster-slide__number" aria-hidden="true">03</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="poster-carousel__controls">
+          <div class="poster-carousel__dots" role="group" aria-label="Choose poster">
+            <button type="button" class="is-active" data-carousel-dot="0" aria-label="显示试探对位画面" aria-current="true"></button>
+            <button type="button" data-carousel-dot="1" aria-label="显示变向突破画面"></button>
+            <button type="button" data-carousel-dot="2" aria-label="显示身体对抗画面"></button>
+          </div>
+          <div class="poster-carousel__arrows">
+            <button type="button" data-carousel-previous aria-label="Previous poster">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+            </button>
+            <span><strong data-carousel-current>01</strong> / 03</span>
+            <button type="button" data-carousel-next aria-label="Next poster">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+        <p class="poster-carousel__hint">DRAG TO EXPLORE</p>
+      </div>
+    </header>
+
+    <main id="story" class="story">
+      <div class="ambient-player ambient-player--left" aria-hidden="true"></div>
+      <div class="ambient-player ambient-player--right" aria-hidden="true"></div>
+
+      <section class="story__inner" aria-labelledby="story-title">
+        <header class="broadcast-heading">
+          <div><p class="section-kicker">THE GAME, CLOSER.</p><h2 id="story-title">COURTSIDE <span>REPLAY</span></h2></div>
+          <a class="sample-badge player-details-link" href="./players.html">Player Details <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="broadcast-grid">
+        <section class="broadcast" aria-label="独行侠对阵火箭回合回放">
+          <header class="matchup">
+            <div class="team team--dal"><img src="./assets/mavericks.svg" alt="独行侠队徽" /><div><small>DALLAS</small><strong>MAVERICKS</strong></div></div>
+            <div class="matchup__versus"><span>THE MATCHUP</span><strong>VS</strong><small>HIGHLIGHT REPLAY</small></div>
+            <div class="team team--hou"><div><small>HOUSTON</small><strong>ROCKETS</strong></div><img src="./assets/rockets.svg" alt="火箭队徽" /></div>
+          </header>
+        <section class="media-player" data-media-player aria-label="主回合视频播放器">
+          <div class="floating-player-heading"><span>COURTSIDE / REPLAY</span><button type="button" data-return-to-video aria-label="Back to video" title="Back to video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></button></div>
+          <div class="media-player__viewport">
+            <video
+              data-video
+              preload="metadata"
+              poster="./assets/highlights-poster.png"
+              playsinline
+            >
+              <source src="./assets/highlights.mp4" type="video/mp4" />
+              当前浏览器不支持视频播放。
+            </video>
+            <span class="demo-label"><i></i> COURTSIDE / 精彩回合</span>
+            <button class="viewport-play" type="button" data-action="toggle" aria-label="播放视频">
+              <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 11 7-11 7Z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="player-status sr-only" role="status" data-subtitle></div>
+
+          <div class="media-player__controls">
+            <button class="icon-button" type="button" data-action="toggle" aria-label="播放视频">
+              <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 11 7-11 7Z" />
+              </svg>
+            </button>
+
+            <button class="icon-button" type="button" data-action="mute" aria-label="静音">
+              <svg class="icon icon--volume" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10v4h4l5 4V6L8 10H4Z" />
+                <path d="M16 9c1.8 1.6 1.8 4.4 0 6M18.5 6.5c3.4 3 3.4 8 0 11" />
+              </svg>
+            </button>
+
+            <span class="media-time" data-time>00:00 / 00:54</span>
+
+
+            <button class="icon-button" type="button" data-action="fullscreen" aria-label="全屏播放">
+              <svg class="icon icon--fullscreen" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+          <div class="play-timeline">
+            <div class="timeline-heading"><span>KEY MOMENTS <small class="slow-key">红色段落 · 0.25× 慢放</small></span><span data-moment-count>载入高光…</span></div>
+            <div class="timeline-scroll"><div class="timeline-track">
+              <div class="slow-motion-segments" data-slow-segments aria-label="红色代表慢放区间"></div>
+              <label class="progress-control"><span class="sr-only">视频进度</span><input data-progress type="range" min="0" max="100" value="0" step="0.1" aria-valuetext="00:00" /></label>
+              <div data-moment-pins></div>
+            </div>
+            <div class="timeline-scale"><span>00:00</span><span data-duration>00:54</span></div></div>
+          </div>
+        </section>
+        <aside class="game-sidebar" aria-label="回合动态">
+          <section class="court-panel">
+            <header class="panel-heading"><h3>COURT VISION</h3><span>大致站位</span></header>
+            <div class="court" data-court>
+              <svg viewBox="0 0 500 280" role="img" aria-label="篮球场平面示意图">
+                <rect x="12" y="12" width="476" height="256" rx="2" />
+                <path d="M250 12v256M12 88h82v104H12M488 88h-82v104h82M38 118v44m424-44v44" />
+                <circle cx="250" cy="140" r="36" /><circle cx="94" cy="140" r="36" /><circle cx="406" cy="140" r="36" />
+                <path d="M12 32h40a121 121 0 0 1 0 216H12M488 32h-40a121 121 0 0 0 0 216h40" />
+                <circle cx="46" cy="140" r="8" /><circle cx="454" cy="140" r="8" />
+              </svg>
+              <div class="court-players" data-court-players></div>
+              <span class="court-ball" data-ball aria-hidden="true"></span>
+            </div>
+            <footer class="court-legend"><span class="dal-key">DAL</span><span class="hou-key">HOU</span><time data-court-time>00:00</time></footer>
+          </section>
+          <section class="feed-panel">
+            <header class="panel-heading"><h3>PLAY BY PLAY</h3><span><i class="live-dot"></i> 精彩播报</span></header>
+            <div class="current-play" aria-live="polite" aria-atomic="true" data-current-play>00:00 · 回合开始</div>
+            <div class="event-feed" data-event-feed tabindex="0" role="region" aria-label="比赛事件列表，可上下滚动"></div>
+            <footer class="feed-footer">11 个关键时刻 · 点击播报回看</footer>
+          </section>
+        </aside>
+        </div>
+
+        <footer class="page-footer">
+          <span>COURTSIDE / 回合观察</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script src="./player-panel.js"></script>
+  </body>
+</html>
